@@ -1,0 +1,9 @@
+{
+  "name": "playwright-chromium",
+  "version": "1.65.2-local",
+  "type": "module",
+  "exports": "./index.mjs",
+  "dependencies": {
+    "playwright-core": "1.65.2"
+  }
+}
