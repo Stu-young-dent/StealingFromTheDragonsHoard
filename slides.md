@@ -446,95 +446,120 @@ return K
 -->
 
 ---
+layout: default
+---
 
-<div class="slide-head">
-  <div>
-    <p class="eyebrow">Lemma 2</p>
-    <h1>Simple is at most $1.5$-competitive</h1>
-  </div>
+# Upper Bound for $\mathrm{Simple}$
+
+<!-- 1. 顶部：Lemma 2 核心陈述 -->
+<div class="border-l-4 border-blue-500 pl-4 py-1 mb-5 bg-blue-500/5 rounded-r">
+  <strong>Lemma 2.</strong> The competitive ratio of $\mathrm{Simple}$ is at most $\frac{3}{2}$.
 </div>
 
-<div class="grid-2 plain-columns">
-  <section>
-    <h2>All items weigh more than $1/2$</h2>
-    <!-- <p>Only one item fits. Simple keeps the heaviest arrival.</p>
-    $$v(\mathrm{Simple}(I))=\max_{x\in I}x=v(\mathrm{Opt}(I)).$$ -->
+<!-- 2. 中部：证明的两种情况（复用你模板的左右分栏结构） -->
+<div class="branches" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+  
+  <!-- Case 1：所有物品 > 1/2 -->
+  <section class="branch" v-click>
+    <h2>Case 1: All items $x > \frac{1}{2}$</h2>
+    <p class="suffix">No two items fit together in the knapsack.</p>
+    <p>$\mathrm{Simple}$ maintains the single heaviest item.</p>
+    <p class="gain" style="margin-top: auto;">$v(\mathrm{Simple}) = v(\mathrm{Opt}) \implies \mathrm{CR} = 1$</p>
   </section>
-  <section v-click>
-    <!-- <h2>A small item arrives</h2>
-    <p>Simple keeps $\mathrm{fill}(x)$ at the first $x\le 1/2$.</p> -->
-    <div class="fill-lemma">
-      <p><strong>Lemma 1</strong></p>
-      <p> For $n\in\mathbb N_{>0}$ and $0&lt;w\le1/n$,</p>
-      <p>$w\lfloor 1/w\rfloor\ge n/(n+1)$.</p>
-    </div>
-    <p>For $n=2$, $v(\mathrm{Simple})=x\lfloor1/x\rfloor\ge2/3$.</p>
-    <p>The offline optimum has value at most $1$.</p>
+
+  <!-- Case 2：存在物品 <= 1/2（在此处引入 Lemma 1） -->
+  <section class="branch" v-click>
+    <h2>Case 2: First item $x \le \frac{1}{2}$</h2>
+    <p class="suffix">$\mathrm{Simple}$ packs $\lfloor 1/x \rfloor$ copies of $x$ and halts.</p>
+        <div style="background: rgba(255,255,255,0.06); border: 1px dashed currentColor; border-radius: 0.5rem; padding: 0.6rem 0.8rem; margin: 0.5rem 0; font-size: 0.85em;">
+      <strong>Lemma 1:</strong> For $0 < x \le \frac{1}{n}$,
+      $$x \cdot \lfloor 1/x \rfloor = \frac{\lfloor 1/x \rfloor}{1/x} \ge \frac{n}{n+1} \xrightarrow{n=2} \frac{2}{3}$$
+    </div><p class="gain">$v(\mathrm{Simple}) = x \cdot \lfloor 1/x \rfloor \ge \frac{2}{3}$</p>
   </section>
 </div>
 
-<p class="takeaway conclusion-line" v-click>$\displaystyle \mathrm{CR}(\mathrm{Simple})\le \frac{1}{2/3}=\frac32$</p>
+<p class="takeaway" style="text-align: center; margin-top: 1.25rem;" v-click>
+  Since $v(\mathrm{Opt}) \le 1$, $\quad \mathrm{CR}(\mathrm{Simple}) = \frac{v(\mathrm{Opt})}{v(\mathrm{Simple})} \le \frac{1}{2/3} = \frac{3}{2}$
+</p>
 
-<footer class="page-note"><SlideCurrentNo /> / <SlidesTotal /></footer>
-
-<!--
-**08:30–10:10 · 01:40**
-
+<!-- **08:30–10:10 · 01:40**
 第一案无小物品，Opt 也至多能拿一件，Simple 保留的正是最大值。
 
 [click] 第二案，只分析第一个 x≤1/2。此时引入 Lemma 1：重量 w 至多为 1/n 时，尽量多装同类物品至少占容量的 n/(n+1)。这里只陈述。取 n=2、w=x，Simple 至少得到 2/3。等比例使得 Opt 至多为 1。
 
-[click] 两种输入覆盖所有可能性，所以最坏比至多 3/2。下一页证明这是所有确定性算法都躲不开的界。
--->
+[click] 两种输入覆盖所有可能性，所以最坏比至多 3/2。下一页证明这是所有确定性算法都躲不开的界。 -->
 
 ---
 
 <header class="slide-head example-head">
-  <p>Lemma 3 · Proportional case</p>
-  <h1>3/2 is the upper bound</h1>
+  <p>Lemma 3</p>
+  <h2>No deterministic algorithm can have a competitive ratio of less than 3/2.</h2>
 </header>
 
-<div class="prefix">
-  <span class="diagram-label">Common prefix</span>
-  <span class="item">$a=\frac13+2\varepsilon$</span>
-  <span class="arrow" aria-hidden="true">→</span>
-  <span class="item">$b=\frac23-\varepsilon$</span>
-  <span class="prefix-note">$a+b=1+\varepsilon$</span>
+<div class="prefix" style="display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0.75rem;">
+  <div style="display: flex; align-items: center; justify-content: flex-end; gap: 0.75rem;">
+    <span class="diagram-label">Common prefix</span>
+    <span class="item">$a=\frac13+2\varepsilon$</span>
+  </div>
+  <span class="arrow" aria-hidden="true" style="text-align: center;"></span>
+  <!--这里不使用箭头 -->
+  <div style="display: flex; align-items: center; justify-content: flex-start; gap: 0.75rem;">
+    <span class="item">$b=\frac23-\varepsilon$</span>
+    <span class="prefix-note">$a+b=1+\varepsilon \gt 1$</span>
+  </div>
 </div>
 
 <div class="tree lower-bound-tree">
-  <section class="branch" v-click>
-    <h2>Pack $b$</h2>
-    <p class="suffix">Next arrival $c=\frac23-2\varepsilon$</p>
-    <p>Both available items weigh more than $1/2$.</p>
-    <p class="gain">$v(\mathrm{Alg})\le\frac23-\varepsilon$</p>
+<section class="branch" v-click>
+    <h2>Case 1: Pack $b$</h2>
+    <p class="suffix">Next arrival: $c=\frac23-2\varepsilon$</p>
+    <!-- <p>Cannot keep any copies of $a$.</p> -->
+    <!-- <p class="gain">$v(\mathrm{Alg})\le\frac23-\varepsilon$</p> -->
     <div class="packing">
-      <span>$\mathrm{Opt}$</span>
-      <div class="vessel">
-        <span class="chunk" style="flex:1">$a$</span>
-        <span class="chunk warm" style="flex:2">$c$</span>
+      <span style="width: 3rem; flex-shrink: 0; text-align: right;">$\mathrm{Opt}$</span>
+      <div class="vessel" style="flex: 1;">
+        <span class="chunk" style="flex: 1 1 0; width: 0;">$a$</span>
+        <span class="chunk warm" style="flex: 2 1 0; width: 0;">$c$</span>
       </div>
-      <span>$a+c=1$</span>
+      <span style="width: 7rem; flex-shrink: 0;">$a+c=1$</span>
+    </div>
+    <div class="packing">
+      <span style="width: 3rem; flex-shrink: 0; text-align: right;">$\mathrm{Alg}$</span>
+      <div class="vessel" style="flex: 1;">
+        <span class="chunk" style="flex: 2 1 0; width: 0;">$b$</span>
+        <span class="chunk" style="flex: 1 1 0; width: 0; background: transparent; border-color: transparent;"></span>
+      </div>
+      <span style="width: 7rem; flex-shrink: 0;">$b=\frac23-\varepsilon$</span>
     </div>
   </section>
 
+<!-- 分支 2：Skip b（对应实例 I_1，即你贴出的模板部分） -->
   <section class="branch" v-click>
-    <h2>Skip $b$</h2>
-    <p class="suffix">Next arrival $c=\frac13+\varepsilon$</p>
-    <p>At most two copies of the remaining types fit.</p>
-    <p class="gain">$v(\mathrm{Alg})\le\frac23+4\varepsilon$</p>
+    <h2>Case 2: Skip $b$</h2>
+    <p class="suffix">Next arrival: $c=\frac13+\varepsilon$</p>
+    <!-- <p>At most two copies of the remaining types fit.</p> -->
+    <!-- <p class="gain">$v(\mathrm{Alg})\le\frac23+4\varepsilon$</p> -->
     <div class="packing">
-      <span>$\mathrm{Opt}$</span>
-      <div class="vessel">
-        <span class="chunk" style="flex:2">$b$</span>
-        <span class="chunk warm" style="flex:1">$c$</span>
+      <span style="width: 3rem; flex-shrink: 0; text-align: right;">$\mathrm{Opt}$</span>
+      <div class="vessel" style="flex: 1;">
+        <span class="chunk" style="flex: 2 1 0; width: 0;">$b$</span>
+        <span class="chunk warm" style="flex: 1 1 0; width: 0;">$c$</span>
       </div>
-      <span>$b+c=1$</span>
+      <span style="width: 7rem; flex-shrink: 0;">$b+c=1$</span>
+    </div>
+    <div class="packing">
+      <span style="width: 3rem; flex-shrink: 0; text-align: right;">$\mathrm{Alg}$</span>
+      <div class="vessel" style="flex: 1;">
+        <span class="chunk" style="flex: 1 1 0; width: 0;">$a$</span>
+        <span class="chunk" style="flex: 1 1 0; width: 0;">$a$</span>
+        <span class="chunk" style="flex: 1 1 0; width: 0; background: transparent; border-color: transparent;"></span>
+      </div>
+      <span style="width: 7rem; flex-shrink: 0;">$2a=\frac23+4\varepsilon$</span>
     </div>
   </section>
 </div>
 
-<p class="takeaway lower-bound-takeaway" v-click>$\mathrm{CR}(\mathrm{Alg})\ge\frac{1}{2/3+4\varepsilon}\longrightarrow\frac32\quad(\varepsilon\to0)$</p>
+<p class="takeaway lower-bound-takeaway" style="text-align: center; margin-left: auto; margin-right: auto; width: fit-content;" v-click>$\mathrm{CR}(\mathrm{Alg})\ge\frac{1}{2/3+4\varepsilon}\longrightarrow\frac32\quad(\varepsilon\to0)$</p>
 
 <footer class="page-note"><SlideCurrentNo /> / <SlidesTotal /></footer>
 
