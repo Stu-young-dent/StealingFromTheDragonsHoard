@@ -21,7 +21,7 @@ htmlAttrs:
     <p class="cover-subtitle">Online Unbounded Knapsack with Removal</p>
     <div class="rule"></div>
     <p class="cover-meta">Matthias Gehnen · Kübra Güven · Moritz Stocker<br>
-      <a href="https://arxiv.org/abs/2509.19914v3">arXiv:2509.19914v3</a></p>
+      <a href="https://doi.org/10.4230/LIPIcs.STACS.2026.43">STACS 2026</a> · <a href="https://arxiv.org/abs/2509.19914v3">arXiv:2509.19914v3</a></p>
   </div>
 </div>
 
@@ -29,6 +29,74 @@ htmlAttrs:
 **00:00–00:25 · 00:25**
 
 交代论文题目、三位作者和 arXiv v3。用一句话给出贯穿报告的问题：物品只能在到达时装入，但旧物品随时能丢。在线算法能把最终收益做到离线最优的多少？先让听众跟随龙穴的故事进入模型。
+-->
+
+---
+layout: default
+---
+
+<div class="slide-head compact-head">
+  <div>
+    <div class="eyebrow">Background · Authors</div>
+    <h1>Authors</h1>
+  </div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 1.75rem;">
+
+<!-- 作者 1：Matthias Gehnen -->
+  <section class="branch" style="display: flex; flex-direction: column; align-items: center; text-align: center; padding: 1.5rem 1.25rem;">
+    <div style="width: 84px; height: 84px; border-radius: 9999px; overflow: hidden; border: 2px solid currentColor; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; background: rgba(255,255,255,0.06);">
+      <img src="/authors/gehnen.jpg" alt="Matthias Gehnen" style="width: 100%; height: 100%; object-fit: cover;" />
+    </div>
+    <h2 style="margin: 0 0 0.25rem 0; font-size: 1.25rem;">Matthias Gehnen</h2>
+    <p class="suffix" style="font-weight: 600; margin-bottom: 0.75rem;">Postdoc, SDU</p>
+    <div style="text-align: left; font-size: 0.85em; line-height: 1.45; width: 100%;">
+      <div style="font-weight: 700; opacity: 0.7; font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem;">Selected Works</div>
+      <ul style="padding-left: 1.1rem; margin: 0; display: flex; flex-direction: column; gap: 0.35rem;">
+        <li><em>Online Unbounded Knapsack</em> (ToCS '25)</li>
+        <li><em>Improved Results for Knapsack with Removal</em> (MFCS '26)</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 作者 2：Kübra Güven -->
+  <section class="branch" style="display: flex; flex-direction: column; align-items: center; text-align: center; padding: 1.5rem 1.25rem;">
+    <div style="width: 84px; height: 84px; border-radius: 9999px; overflow: hidden; border: 2px solid currentColor; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; background: rgba(255,255,255,0.06);">
+      KG
+    </div>
+    <h2 style="margin: 0 0 0.25rem 0; font-size: 1.25rem;">Kübra Güven</h2>
+    <p class="suffix" style="font-weight: 600; margin-bottom: 0.75rem;">Bachelor, RWTH Aachen</p>
+    <div style="text-align: left; font-size: 0.85em; line-height: 1.45; width: 100%;">
+      <div style="font-weight: 700; opacity: 0.7; font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem;">Selected Works</div>
+      <ul style="padding-left: 1.1rem; margin: 0; display: flex; flex-direction: column; gap: 0.35rem;">
+        <li><em>Improved Results for Knapsack with Removal</em> (MFCS '26)</li>
+        <li><em>Online Knapsack with Removal &amp; Predictions</em> (RWTH '25)</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 作者 3：Moritz Stocker -->
+  <section class="branch" style="display: flex; flex-direction: column; align-items: center; text-align: center; padding: 1.5rem 1.25rem;">
+    <div style="width: 84px; height: 84px; border-radius: 9999px; overflow: hidden; border: 2px solid currentColor; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; background: rgba(255,255,255,0.06);">
+      <img src="/authors/stocker.jpg" alt="Moritz Stocker" style="width: 100%; height: 100%; object-fit: cover;" />
+    </div>
+    <h2 style="margin: 0 0 0.25rem 0; font-size: 1.25rem;">Moritz Stocker</h2>
+    <p class="suffix" style="font-weight: 600; margin-bottom: 0.75rem;">PhD, ETH Zürich</p>
+    <div style="text-align: left; font-size: 0.85em; line-height: 1.45; width: 100%;">
+      <div style="font-weight: 700; opacity: 0.7; font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem;">Selected Works</div>
+      <ul style="padding-left: 1.1rem; margin: 0; display: flex; flex-direction: column; gap: 0.35rem;">
+        <li><em>Online Unbounded Knapsack</em> (ToCS '25)</li>
+        <li><em>Advice Complexity of Online Knapsack</em> (WAOA / Theor. CS)</li>
+      </ul>
+    </div>
+  </section>
+
+</div>
+
+<!-- 这篇论文由长期研究在线背包问题的两个欧洲算法团队（RWTH Aachen 与 ETH Zürich，此前刚合作过 Online Unbounded Knapsack）联手完成，首次把 Unbounded 和 Removal 两个经典模型结合到了一起
+德国亚琛工业大学（现南丹麦大学）的 Matthias Gehnen， Kübra Güven
+瑞士苏黎世联邦理工学院的 Moritz Stocker
 -->
 
 ---
