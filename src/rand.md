@@ -166,7 +166,7 @@
 <div class="slide-head">
   <div>
     <p class="eyebrow">Algorithm 2 · RandChoice</p>
-    <h1>One random bit selects the strategy</h1>
+    <h1>Randomly select a strategy</h1>
   </div>
 </div>
 
@@ -185,7 +185,7 @@ return K</code></pre>
     <p class="caption">The pair must fit and be allowed by $A$.</p>
   </div>
   <div class="algorithm-flow" role="group" aria-label="RandChoice shared loop">
-    <div class="flow-question">How the shared loop works</div>
+    <div class="flow-question">$ \mathrm{RandChoice}  $ Algorithm</div>
     <div class="card" v-click>
       <h3>1. Flip once at the start</h3>
       <p>Commit uniformly to $A_1$ or $A_2$ before seeing any item.</p>
@@ -301,6 +301,7 @@ return K</code></pre>
 -->
 ---
 
+
 <div class="slide-head">
   <div>
     <p class="eyebrow">Theorem 1 · Proof setup</p>
@@ -310,34 +311,163 @@ return K</code></pre>
 
 <p class="goal"><strong>Theorem 1.</strong> $\mathbb E[v(\mathrm{RandChoice})] \ge \frac34 v(\mathrm{Opt})$ for every instance $I$.</p>
 
-<div class="case-rail" v-click>
+<div class="case-rail" v-click="1">
   <div class="case-index">1</div>
   <div class="case-content">
-    <div class="case-title"><strong>A $G$ item arrives.</strong></div>
-    <p>Both strategies get at least $3/4$, while $v(\mathrm{Opt})\le1$.</p>
+    <div class="case-text">
+      <div class="case-title"><strong>A $G$ item arrives.</strong></div>
+      <p>Both strategies get at least $3/4$, while $v(\mathrm{Opt})\le1$.</p>
+    </div>
+    <div class="packing-group" v-click="2">
+      <div class="packing">
+        <span class="pack-label">$\mathrm{Opt}$</span>
+        <div class="vessel" style="flex: 1;">
+          <span class="chunk" style="flex: 4 1 0; width: 0;">$\mathrm{Opt}$</span>
+        </div>
+        <span class="pack-val">$\le 1$</span>
+      </div>
+      <div class="packing">
+        <span class="pack-label">$A_1,A_2$</span>
+        <div class="vessel" style="flex: 1;">
+          <span class="chunk warm" style="flex: 3 1 0; width: 0;">$G$</span>
+          <span class="chunk" style="flex: 1 1 0; width: 0; background: transparent; border-color: transparent;"></span>
+        </div>
+        <span class="pack-val">$\ge 3/4$</span>
+      </div>
+    </div>
   </div>
 </div>
 
-<div class="case-rail" v-click>
+<div class="case-rail" v-click="3">
   <div class="case-index">2</div>
   <div class="case-content">
-    <div class="case-title"><strong>All items are in $M$.</strong></div>
-    <p>Two $M$ items never fit together. Both strategies keep the largest one (optimal).</p>
+    <div class="case-text">
+      <div class="case-title"><strong>All items are in $M$.</strong></div>
+      <p>Two $M$ items never fit together. Both strategies keep the largest one (optimal).</p>
+    </div>
+    <div class="packing-group" v-click="4">
+      <div class="packing">
+        <span class="pack-label">$\mathrm{Opt}$</span>
+        <div class="vessel" style="flex: 1;">
+          <span class="chunk" style="flex: 11 1 0; width: 0;">$\max M$</span>
+          <span class="chunk" style="flex: 5.5 1 0; width: 0; background: transparent; border-color: transparent;"></span>
+        </div>
+        <span class="pack-val">$\le 1$</span>
+      </div>
+      <div class="packing">
+        <span class="pack-label">$A_1,A_2$</span>
+        <div class="vessel" style="flex: 1;">
+          <span class="chunk warm" style="flex: 11 1 0; width: 0;">$\max M$</span>
+          <span class="chunk" style="flex: 5.5 1 0; width: 0; background: transparent; border-color: transparent;"></span>
+        </div>
+        <span class="pack-val">$= \mathrm{Opt}$</span>
+      </div>
+    </div>
   </div>
 </div>
 
-<div class="case-rail teal" v-click>
+<div class="case-rail teal" v-click="5">
   <div class="case-index">3</div>
   <div class="case-content">
-<div class="case-title"><strong>There is an item from $S\cup L$ (no $G$), with $v(\mathrm{Opt})\le 3/4$.</strong></div>    <p>Always $v(A_1)\ge \frac12$ and $v(A_2)\ge \frac58$ (as $2S&gt;\frac23&gt;\frac58$):
-      $\displaystyle \mathbb E[v]\ge\frac12\left(\frac12+\frac58\right)=\frac9{16}\ge\frac34v(\mathrm{Opt}).$</p>
+    <div class="case-text">
+      <div class="case-title"><strong>There is an item from $S\cup L$ (no $G$), with $v(\mathrm{Opt})\le 3/4$.</strong></div>
+      <p style="font-size: 1.3rem;">Always $v(A_1)\ge \frac12$ and $v(A_2)\ge \frac58$ (as $2S\gt\frac23\gt\frac58$): <br>
+        $ \mathbb E[v]\ge\frac12\left(\frac12+\frac58\right)=\frac9{16}\ge\frac34v(\mathrm{Opt}).$</p>
+    </div>
+    <div class="packing-group" v-click="6">
+      <div class="packing">
+        <span class="pack-label">$\mathrm{Opt}$</span>
+        <div class="vessel" style="flex: 1;">
+          <span class="chunk" style="flex: 6 1 0; width: 0;"></span>
+          <span class="chunk" style="flex: 2 1 0; width: 0; background: transparent; border-color: transparent;"></span>
+        </div>
+        <span class="pack-val">$\le 3/4$</span>
+      </div>
+      <div class="packing">
+        <span class="pack-label">$A_1$</span>
+        <div class="vessel" style="flex: 1;">
+          <span class="chunk warm" style="flex: 4 1 0; width: 0;"></span>
+          <span class="chunk" style="flex: 4 1 0; width: 0; background: transparent; border-color: transparent;"></span>
+        </div>
+        <span class="pack-val">$\ge 1/2$</span>
+      </div>
+      <div class="packing">
+        <span class="pack-label">$A_2$</span>
+        <div class="vessel" style="flex: 1;">
+          <span class="chunk warm" style="flex: 5 1 0; width: 0;"></span>
+          <span class="chunk" style="flex: 3 1 0; width: 0; background: transparent; border-color: transparent;"></span>
+        </div>
+        <span class="pack-val">$\ge 5/8$</span>
+      </div>
+    </div>
   </div>
 </div>
-
-<div class="result-box proof-emphasis" v-click><p>
-  Remaining case: <strong>$\mathrm{Opt}$ must pair $s\in S$ with $b\in M\cup L$</strong>, since single item or two $S$ items give less than $3/4$.</p><!-- no $G$ and $v(\mathrm{Opt}) &gt; 3/4$. -->
+<div class="result-box proof-emphasis" v-click="7">
+  <!-- <p>
+    <strong>Remaining case (no $G$, $v(\mathrm{Opt}) \gt 3/4$):</strong>
+    $|\mathrm{Opt}|=2$ (since $1$ item $\lt 3/4$ and $3$ items $\gt 1$);
+    as $2S \le 3/4$ and $2(M\cup L) \gt 1$,
+    <strong>$\mathrm{Opt} = \{s, b\}$ with $s\in S,\; b\in M\cup L$</strong>.
+  </p> -->
 </div>
 <footer class="page-note"><SlideCurrentNo /> / <SlidesTotal /></footer>
+
+<style>
+.case-rail {
+  padding-top: 0.45rem;
+  padding-bottom: 0.45rem;
+  margin-bottom: 0.45rem;
+}
+.case-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex: 1;
+}
+.case-text {
+  flex: 1;
+  min-width: 0;
+}
+.case-title {
+  margin-bottom: 0.2rem;
+}
+.case-text p {
+  margin: 0;
+}
+.packing-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex: 0 0 18.5rem;
+}
+.packing-group .packing {
+  margin: 0;
+  gap: 0.4rem;
+}
+.packing-group .pack-label {
+  width: 3.5rem;
+  flex-shrink: 0;
+  text-align: right;
+}
+.packing-group .pack-val {
+  width: 4.5rem;
+  flex-shrink: 0;
+}
+.packing-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex: 0 0 20rem; /* 稍微加宽，给左侧标注腾位置 */
+}
+.packing-group .pack-label {
+  width: 4.5rem;   /* 从 3.5rem 加宽到 4.5rem */
+  flex-shrink: 0;
+  text-align: right;
+  white-space: nowrap;
+}
+</style>
+
 
 <!--
 **17:20–18:30 · 01:10**
@@ -352,6 +482,129 @@ return K</code></pre>
 
 [click] 因此只剩唯一难点：没有 G 且 Opt > 3/4。没有 G 时，单个物品或两份 S 都严格小于 3/4，所以 Opt 必然是一个 s∈S 配上一个 b∈M∪L。
 -->
+
+
+---
+
+<div class="slide-head">
+  <div>
+    <p class="eyebrow">Theorem 1 · Remaining case</p>
+    <h1>Structure of $\mathrm{Opt}$</h1>
+  </div>
+</div>
+
+<p class="goal">After Cases 1–3, we have <strong>no $G$ item</strong> and <strong>$v(\mathrm{Opt}) \gt \frac34$</strong>.</p>
+
+<!-- 弱化：4 种排除情况压成一行小标签，点一次全部出现 -->
+<div class="elim-strip" v-click="1">
+  <div class="elim-chip"><strong>1 item</strong><span>✗ $\lt 3/4$</span></div>
+  <div class="elim-chip"><strong>$\ge 3$ items</strong><span>✗ $\gt 1$</span></div>
+  <div class="elim-chip"><strong>Two $S$</strong><span>✗ $\le 3/4$</span></div>
+  <div class="elim-chip"><strong>Two $M\cup L$</strong><span>✗ $\gt 1$</span></div>
+</div>
+
+<!-- 视觉中心：核心结论 + 唯一可行结构图 -->
+<div class="result-box proof-emphasis opt-hero" v-click="2">
+  <div class="opt-hero-title">
+    Only possibility: <strong>$\mathrm{Opt} = \{s, b\}$</strong> with $s \in S$ and $b \in M \cup L$
+  </div>
+  <div class="packing opt-vis">
+    <span style="width: 3rem; flex-shrink: 0; text-align: right;">$\mathrm{Opt}$</span>
+    <div class="vessel" style="flex: 1;">
+      <span class="chunk" style="flex: 35 1 0; width: 0;">$s \in S$</span>
+      <span class="chunk warm" style="flex: 52 1 0; width: 0;">$b \in M \cup L$</span>
+      <span class="chunk" style="flex: 5 1 0; width: 0; background: transparent; border-color: transparent;"></span>
+    </div>
+    <span style="width: 5rem; flex-shrink: 0;">$\gt \frac34$</span>
+  </div>
+</div>
+
+<!-- 顺势引出后面两页的分支 -->
+<div class="case-split" v-click="3">
+  <div class="split-card">
+    <div class="split-tag">Case 1</div>
+    <div class="split-main">$b \in M \;\left(1/2, 5/8\right]$</div>
+    <p>Every $S$ fits with every $M$ ($\frac38 + \frac58 = 1$).</p>
+  </div>
+  <div class="split-card teal">
+    <div class="split-tag">Case 2</div>
+    <div class="split-main">$b \in L \;\left(5/8, 3/4\right)$</div>
+    <p>$b$ is large; $s + b \le 1$ constrains $s$.</p>
+  </div>
+</div>
+
+<footer class="page-note"><SlideCurrentNo /> / <SlidesTotal /></footer>
+
+<style>
+.elim-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+}
+.elim-chip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+  border: 1px dashed rgba(148, 163, 184, 0.45);
+  font-size: 0.82rem;
+  opacity: 0.72;
+}
+.elim-chip span {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.opt-hero {
+  margin-top: 1.1rem;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.opt-hero-title {
+  font-size: 1.15rem;
+  text-align: center;
+}
+.opt-vis {
+  max-width: 28rem;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.case-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.split-card {
+  padding: 0.85rem 1.1rem;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.split-tag {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.65;
+  font-weight: 700;
+}
+.split-main {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.split-card p {
+  margin: 0;
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+</style>
 
 ---
 
