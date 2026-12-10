@@ -50,7 +50,7 @@ pnpm export:pdf
 pnpm export:pptx
 ```
 
-The exporters use the bundled `@sparticuz/chromium` binary through `scripts/export-deck.mjs`. Both output files show the complete content of each slide. The PowerPoint uses one slide image per page and includes the speaker notes. Use Slidev for the interactive reveals.
+The exporters use the bundled `@sparticuz/chromium` binary through `scripts/export-deck.mjs`. The PDF shows each slide in its final state, one page per slide. The PowerPoint exports every click step as a separate slide and includes the speaker notes, so advancing slides replays the reveals. It does not contain native PowerPoint animations; use Slidev for the interactive presenter view.
 
 - [PDF](online-unbounded-knapsack.pdf)
 - [PowerPoint](online-unbounded-knapsack.pptx)
