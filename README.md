@@ -57,11 +57,12 @@ The exporters use the bundled `@sparticuz/chromium` binary through `scripts/expo
 
 ## Releases
 
-GitHub Actions exports both formats and publishes them to GitHub Releases. Push a tag starting with `v`:
+GitHub Actions exports both formats and publishes them to GitHub Releases. Push any tag from any branch:
 
 ```bash
-git tag v1.0.0
-git push origin v1.0.0
+git switch test
+git tag test-demo
+git push origin test-demo
 ```
 
 The workflow attaches `online-unbounded-knapsack.pdf` and `online-unbounded-knapsack.pptx` to the release for that tag. You can also start it manually from the **Actions** tab: enter a tag to create or update a release, or leave the tag empty to build the files as workflow artifacts only.
