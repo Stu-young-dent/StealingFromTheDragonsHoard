@@ -31,127 +31,21 @@ htmlAttrs:
 交代论文题目、三位作者和 arXiv v3。用一句话给出贯穿报告的问题：物品只能在到达时装入，但旧物品随时能丢。在线算法能把最终收益做到离线最优的多少？先让听众跟随龙穴的故事进入模型。
 -->
 
----
-layout: default
----
-
-<div class="slide-head compact-head">
-  <div>
-    <div class="eyebrow">Background · Authors</div>
-    <h1>Authors</h1>
-  </div>
-</div>
-
-<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 1.75rem;">
-
-<!-- 作者 1：Matthias Gehnen -->
-  <section class="branch" style="display: flex; flex-direction: column; align-items: center; text-align: center; padding: 1.5rem 1.25rem;">
-    <div style="width: 84px; height: 84px; border-radius: 9999px; overflow: hidden; border: 2px solid currentColor; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; background: rgba(255,255,255,0.06);">
-      <img src="/authors/gehnen.jpg" alt="Matthias Gehnen" style="width: 100%; height: 100%; object-fit: cover;" />
-    </div>
-    <h2 style="margin: 0 0 0.25rem 0; font-size: 1.25rem;">Matthias Gehnen</h2>
-    <p class="suffix" style="font-weight: 600; margin-bottom: 0.75rem;">Postdoc, SDU</p>
-    <div style="text-align: left; font-size: 0.85em; line-height: 1.45; width: 100%;">
-      <div style="font-weight: 700; opacity: 0.7; font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem;">Selected Works</div>
-      <ul style="padding-left: 1.1rem; margin: 0; display: flex; flex-direction: column; gap: 0.35rem;">
-        <li><em>Online Unbounded Knapsack</em> (ToCS '25)</li>
-        <li><em>Improved Results for Knapsack with Removal</em> (MFCS '26)</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- 作者 2：Kübra Güven -->
-  <section class="branch" style="display: flex; flex-direction: column; align-items: center; text-align: center; padding: 1.5rem 1.25rem;">
-    <div style="width: 84px; height: 84px; border-radius: 9999px; overflow: hidden; border: 2px solid currentColor; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; background: rgba(255,255,255,0.06);">
-      KG
-    </div>
-    <h2 style="margin: 0 0 0.25rem 0; font-size: 1.25rem;">Kübra Güven</h2>
-    <p class="suffix" style="font-weight: 600; margin-bottom: 0.75rem;">Bachelor, RWTH Aachen</p>
-    <div style="text-align: left; font-size: 0.85em; line-height: 1.45; width: 100%;">
-      <div style="font-weight: 700; opacity: 0.7; font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem;">Selected Works</div>
-      <ul style="padding-left: 1.1rem; margin: 0; display: flex; flex-direction: column; gap: 0.35rem;">
-        <li><em>Improved Results for Knapsack with Removal</em> (MFCS '26)</li>
-        <li><em>Online Knapsack with Removal &amp; Predictions</em> (RWTH '25)</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- 作者 3：Moritz Stocker -->
-  <section class="branch" style="display: flex; flex-direction: column; align-items: center; text-align: center; padding: 1.5rem 1.25rem;">
-    <div style="width: 84px; height: 84px; border-radius: 9999px; overflow: hidden; border: 2px solid currentColor; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; background: rgba(255,255,255,0.06);">
-      <img src="/authors/stocker.jpg" alt="Moritz Stocker" style="width: 100%; height: 100%; object-fit: cover;" />
-    </div>
-    <h2 style="margin: 0 0 0.25rem 0; font-size: 1.25rem;">Moritz Stocker</h2>
-    <p class="suffix" style="font-weight: 600; margin-bottom: 0.75rem;">PhD, ETH Zürich</p>
-    <div style="text-align: left; font-size: 0.85em; line-height: 1.45; width: 100%;">
-      <div style="font-weight: 700; opacity: 0.7; font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem;">Selected Works</div>
-      <ul style="padding-left: 1.1rem; margin: 0; display: flex; flex-direction: column; gap: 0.35rem;">
-        <li><em>Online Unbounded Knapsack</em> (ToCS '25)</li>
-        <li><em>Advice Complexity of Online Knapsack</em> (WAOA / Theor. CS)</li>
-      </ul>
-    </div>
-  </section>
-
-</div>
-
-<!-- 这篇论文由长期研究在线背包问题的两个欧洲算法团队（RWTH Aachen 与 ETH Zürich，此前刚合作过 Online Unbounded Knapsack）联手完成，首次把 Unbounded 和 Removal 两个经典模型结合到了一起
-德国亚琛工业大学（现南丹麦大学）的 Matthias Gehnen， Kübra Güven
-瑞士苏黎世联邦理工学院的 Moritz Stocker
--->
-
----
+--- <!-- 作者，问题介绍 -->
 src: ./src/introduction.md
 ---
 
----
+--- <!-- 相关工作 -->
 src: ./src/related.md
 ---
----
+--- <!-- 记号 -->
 src: ./src/prem.md
 ---
 
----
-
-<header class="slide-head">
-  <h1>Three parts</h1>
-</header>
-
-<ol class="proof-agenda">
-  <li><strong>Proportional, deterministic</strong><span>The algorithm Simple</span></li>
-  <li><strong>Proportional, randomized</strong><span>RandChoice algorithm</span></li>
-  <li><strong>General, deterministic</strong><span>Focus algorithm</span></li>
-</ol>
-
-<footer class="page-note"><SlideCurrentNo /> / <SlidesTotal /></footer>
-
-<!--
-**06:30–07:05 · 00:35**
-
-给听众一张路线图。Simple 建立确定性基准；同一个困难前缀导向随机下界，再看一位随机比特的 RandChoice；最后用 Focus 和一对匹配的证明解决一般确定性情形。口头说明两套下界各自量化到所有对应类别的算法。
--->
-
----
-
-<div class="section-open chapter-divider">
-  <div class="section-no">Proportional knapsack</div>
-  <h1>Proportional knapsack</h1>
-  <p class="chapter-formula">$v(x)=w(x)$.</p>
-  <!-- <p class="lead" v-click="1">Simple sets the deterministic benchmark. RandChoice uses a single random bit.</p> -->
-</div>
-
-<!--
-**07:05–07:15 · 00:10**
-
-先看等比例情形，每份物品的价值和重量相同。
-
-[click] 先用 Simple 建立确定性基准，再看用一位随机比特的 RandChoice。
--->
-
----
+--- <!-- prop 确定性算法 -->
 src: ./src/dete.md
----
-
----
+--- 
+--- <!-- prop 随机算法 -->  
 src: ./src/rand.md
 ---
 

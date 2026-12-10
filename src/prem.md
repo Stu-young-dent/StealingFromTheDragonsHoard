@@ -1,3 +1,4 @@
+
 <div class="section-band">Preliminaries</div>
 
 <header class="slide-head">
@@ -83,3 +84,40 @@
 </div>
 
 <footer class="page-note"><SlideCurrentNo /> / <SlidesTotal /></footer>
+
+---
+
+<header class="slide-head">
+  <h1>Three parts</h1>
+</header>
+
+<ol class="proof-agenda">
+  <li><strong>Proportional, deterministic</strong><span>The algorithm Simple</span></li>
+  <li><strong>Proportional, randomized</strong><span>RandChoice algorithm</span></li>
+  <li><strong>General, deterministic</strong><span>Focus algorithm</span></li>
+</ol>
+
+<footer class="page-note"><SlideCurrentNo /> / <SlidesTotal /></footer>
+
+<!--
+**06:30–07:05 · 00:35**
+
+给听众一张路线图。Simple 建立确定性基准；同一个困难前缀导向随机下界，再看一位随机比特的 RandChoice；最后用 Focus 和一对匹配的证明解决一般确定性情形。口头说明两套下界各自量化到所有对应类别的算法。
+-->
+
+---
+
+<div class="section-open chapter-divider">
+  <div class="section-no">Proportional knapsack</div>
+  <h1>Proportional knapsack</h1>
+  <p class="chapter-formula">$v(x)=w(x)$.</p>
+  <!-- <p class="lead" v-click="1">Simple sets the deterministic benchmark. RandChoice uses a single random bit.</p> -->
+</div>
+
+<!--
+**07:05–07:15 · 00:10**
+
+先看等比例情形，每份物品的价值和重量相同。
+
+[click] 先用 Simple 建立确定性基准，再看用一位随机比特的 RandChoice。
+-->
