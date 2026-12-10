@@ -1,48 +1,89 @@
-<div class="section-band">RandChoice Algorithms</div>
+---
 
+<div class="section-band">
+  <!-- <p>Section 2.2 · Proportional Knapsack</p> -->
+  <h1>Randomized Algorithms</h1>
+</div>
 
+<div class="grid-2" style="margin-top: 2rem;">
+  <div class="card teal">
+    <h3>Lower Bound · Lemma 4</h3>
+    <p class="takeaway">$\mathrm{CR}^*_{\mathrm{prop,rand}} \ge \frac{6}{5}$</p>
+    <p class="small">Via Yao’s principle, reusing the same two instances from Lemma 3.</p>
+  </div>
+  <div class="card gold">
+    <h3>Upper Bound · Theorem 1</h3>
+    <p class="takeaway">$\mathrm{CR}(\mathrm{RandChoice}) \le \frac{4}{3}$</p>
+    <p class="small">Achieved with just <strong>one random bit</strong> (two complementary strategies).</p>
+  </div>
+</div>
+
+<footer class="page-note"><SlideCurrentNo /> / <SlidesTotal /></footer>
+
+<!--
+**12:00–12:20 · 00:20**
+
+刚才我们看到，在成比例设定下，确定性算法的竞争比被牢牢卡死在了 3/2。那自然会问：如果允许算法使用随机性，能不能打破 3/2 这个壁垒？
+
+答案是可以的。接下来这部分我们分两步：先用姚氏原理给出随机算法的下界 6/5，再介绍一个只需要“抛一次硬币”的随机算法 RandChoice，把竞争比做到 4/3。
+-->
 
 ---
 
 <div class="slide-head">
   <div>
+    <p class="eyebrow">Randomized Lower Bound · Tool</p>
     <h1>Yao’s principle</h1>
   </div>
 </div>
 
 <div class="yao-grid">
   <div class="card teal">
-    <h2>Choose a distribution $\mathcal I$</h2>
-    <p>Keep the actual input secret. Draw $I\leftarrow\mathcal I$, then run a deterministic algorithm on the realized instance.</p>
+    <h2>1. Fix an input distribution $\mathcal I$</h2>
+    <p>If <strong>every deterministic</strong> algorithm $\mathrm{Alg}$ satisfies</p>
     <div class="math-card">
       $$
-        \mathbb E_{I\sim\mathcal I}[v(\mathrm{Alg}(I))]
+      c\,\mathbb E_{\mathcal I}[v(\mathrm{Alg})] \le \mathbb E_{\mathcal I}[v(\mathrm{Opt})],
       $$
     </div>
-    <p class="small">The input distribution is the same for every deterministic algorithm.</p>
+    <p class="small">where $I \sim \mathcal I$ is drawn from the same distribution for all $\mathrm{Alg}$.</p>
   </div>
-  <div class="yao-arrow">⇒</div>
-  <div class="card gold">
-    <h2>Obtain a lower bound</h2>
-    <p>If every deterministic algorithm satisfies</p>
-    $$
-      c\,\mathbb E_I[v(\mathrm{Alg})]
-      \le\mathbb E_I[v(\mathrm{Opt})],
-    $$
-    <p>then every randomized algorithm has competitive ratio at least $c$.</p>
+
+  <div class="yao-arrow" v-click>⇒</div>
+
+  <div class="card gold" v-click>
+    <h2>2. Lower bound for randomization</h2>
+    <p>Then <strong>no randomized</strong> algorithm can achieve a competitive ratio below $c$:</p>
+    <div class="math-card">
+      $$
+      \mathrm{CR}^*_{\mathrm{rand}} \ge c.
+      $$
+    </div>
+    <p class="small">Turns a randomized lower bound into analyzing deterministic algorithms.</p>
   </div>
 </div>
 
-<div class="formula-box yao-note">
-  <strong>Two different expectations.</strong> The randomized competitive ratio averages over the algorithm's random bits for each fixed instance. Yao's Principle averages over a distribution of instances to prove a lower bound.
+<div class="formula-box yao-note" v-click>
+  <strong>Two different expectations:</strong><br>
+  • <strong>Randomized CR:</strong> fixed input $I$, average over <em>algorithm’s random bits</em>.<br>
+  • <strong>Yao’s Principle:</strong> fixed deterministic $\mathrm{Alg}$, average over <em>input distribution $\mathcal
+    I$</em>.
 </div>
 
-<footer class="page-note"><SlideCurrentNo /> / <SlidesTotal /></footer>
-
+<footer class="page-note">
+  <SlideCurrentNo /> /
+  <SlidesTotal />
+</footer>
 <!--
 **12:20–13:10 · 00:50**
 
-只陈述 Yao 原理使用到的版本。选定一份输入分布，若任何确定性算法在该分布上的期望收益都不足离线期望的 1/c，则随机算法的竞争比至少为 c。强调这里把困难分布预先固定，和随机算法定义里对随机位的期望是不同的操作。
+这里只陈述证明下界用到的 Yao 原理。
+
+左边是条件：我们先固定一个输入分布 I，如果任何确定性算法在这个分布上的期望收益，都达不到离线最优期望的 1/c；
+
+[click] 右边直接给出结论：那么所有随机算法的竞争比都至少是 c。它把“分析随机算法”转化成了更容易的“分析确定性算法”。
+
+[click] 最后提醒区分两种期望：定义随机算法竞争比时，是固定输入、对算法的随机比特求期望；而 Yao 原理是固定确定性算法、对输入分布求期望。
 -->
 
 ---
@@ -57,19 +98,19 @@
 <p>Choose each input with probability $1/2$. The offline value is $1$ on either input.</p>
 
 <div class="instance-pair">
-  <div class="instance-card"><span>$I_1$</span>$(\frac13+2\varepsilon,\ \frac23-\varepsilon,\ \frac13+\varepsilon)$</div>
-  <div class="instance-card"><span>$I_2$</span>$(\frac13+2\varepsilon,\ \frac23-\varepsilon,\ \frac23-2\varepsilon)$</div>
+  <div class="instance-card"><span>$I_1$</span>$(1/3+2\varepsilon,\ 2/3-\varepsilon,\ 1/3+\varepsilon)$</div>
+  <div class="instance-card"><span>$I_2$</span>$(1/3+2\varepsilon,\ 2/3-\varepsilon,\ 2/3-2\varepsilon)$</div>
 </div>
 
 <div class="gain-matrix" v-click>
   <div class="matrix-head">prefix decision</div>
   <div class="matrix-head">gain on $I_1$</div>
   <div class="matrix-head">gain on $I_2$</div>
-  <div>pack $\frac23-\varepsilon$</div>
+  <div>pack $2/3-\varepsilon$</div>
   <div>$\le1$</div>
-  <div class="red-cell">$\le\frac23-\varepsilon$</div>
-  <div>do not pack $\frac23-\varepsilon$</div>
-  <div class="gold-cell">$\le\frac23+4\varepsilon$</div>
+  <div class="red-cell">$\le2/3-\varepsilon$</div>
+  <div>do not pack $2/3-\varepsilon$</div>
+  <div class="gold-cell">$\le2/3+4\varepsilon$</div>
   <div>$\le1$</div>
 </div>
 
@@ -106,6 +147,8 @@
 
 ---
 
+<div class="section-band">RandChoice Algorithm</div>
+
 <header class="slide-head example-head">
   <p>Algorithm 2 · RandChoice</p>
   <h1>Weight classes in RandChoice</h1>
@@ -132,22 +175,22 @@
 </div>
 
 <div class="legend">
-  <div><span class="swatch g"></span><strong>Good</strong><p>$G=(0,\frac13]\cup[\frac38,\frac12]\cup[\frac34,1]$</p></div>
-  <div><span class="swatch s"></span><strong>Small</strong><p>$S=(\frac13,\frac38)$</p></div>
-  <div><span class="swatch m"></span><strong>Medium</strong><p>$M=(\frac12,\frac58)$</p></div>
-  <div><span class="swatch l"></span><strong>Large</strong><p>$L=[\frac58,\frac34)$</p></div>
+  <div><span class="swatch g"></span><strong>Good</strong><p>$G=(0,1/3]\cup[3/8,1/2]\cup[3/4,1]$</p></div>
+  <div><span class="swatch s"></span><strong>Small</strong><p>$S=(1/3,  3/8)$</p></div>
+  <div><span class="swatch m"></span><strong>Medium</strong><p>$M=(1/2,5/8)$</p></div>
+  <div><span class="swatch l"></span><strong>Large</strong><p>$L=[5/8,3/4)$</p></div>
 </div>
 
 <section class="good-rule" v-click>
   <div>
     <h2>Stop at the first $g\in G$</h2>
     <p>Replace the current packing with $\mathrm{fill}(g)$.</p>
-    <div class="takeaway">$g\lfloor1/g\rfloor\ge\frac34$</div>
+    <div class="takeaway">$g\lfloor1/g\rfloor\ge3/4$</div>
   </div>
   <dl>
-    <dt>$g\le\frac13$</dt> <dd>Lemma 1 with $n=3$</dd>
-    <dt>$\frac38\le g\le\frac12$</dt> <dd>Two copies give $2g\ge\frac34$</dd>
-    <dt>$g\ge\frac34$</dt> <dd>One copy gives $g\ge\frac34$</dd>
+    <dt>$g\le1/3$</dt> <dd>Lemma 1 with $n=3$</dd>
+    <dt>$3/8\le g\le1/2$</dt> <dd>Two copies give $2g\ge3/4$</dd>
+    <dt>$g\ge3/4$</dt> <dd>One copy gives $g\ge3/4$</dd>
   </dl>
 </section>
 
@@ -697,7 +740,7 @@ A₂ 不靠 M 赚钱：因为实例里出现了 s∈S，按 L>S>M 的优先级�
   </div>
 
   <div class="case-detail gold-detail" v-click>
-    <div class="case-order"><strong>Case 3: $b$ arrives before $s$</strong></div>
+      <div class="case-order"><strong>Case 3: $b$ arrives before $s$</strong></div>
     <div class="sequence-row">
       <span class="token">$b\in L$</span><span class="arrow">→</span><span class="token gold">$s\in S$</span>
     </div>
