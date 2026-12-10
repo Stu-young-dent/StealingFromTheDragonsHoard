@@ -100,511 +100,16 @@ layout: default
 -->
 
 ---
+src: ./src/introduction.md
+---
 
-<div class="slide-head">
-  <div class="section-no">Problem introduction</div>
-  <h1>Stealing From the Dragon’s Hoard</h1>
-  <!-- <p class="lead">Item types arrive one at a time, each with a weight and a value. Keep the packing within capacity 1 and maximize its value when arrivals stop.</p> -->
-
-  <!-- <p class="example-key">One possible run in the dragon’s hoard. Block widths show weights.</p> -->
-  <div class="hoard-sequence">
-    <section>
-      <h2>Silver coins</h2>
-      <p>Value 1 per coin</p>
-      <div class="hoard-packing" role="img" aria-label="Five silver coins each weighing 0.2 fill the bag">
-        <span class="silver">0.2</span><span class="silver">0.2</span><span class="silver">0.2</span><span class="silver">0.2</span><span class="silver">0.2</span>
-      </div>
-    </section>
-    <span class="hoard-arrow" aria-hidden="true">→</span>
-    <section>
-      <h2>Gold bars</h2>
-      <p>Value 3 per bar</p>
-      <div class="hoard-packing" role="img" aria-label="Two gold bars each weighing 0.5 fill the bag">
-        <span class="gold-bar">0.5</span><span class="gold-bar">0.5</span>
-      </div>
-    </section>
-    <span class="hoard-arrow" aria-hidden="true">→</span>
-    <section>
-      <h2>Gem</h2>
-      <p>Value 7</p>
-      <div class="hoard-packing" role="img" aria-label="A gem weighing 0.8 leaves 0.2 unused">
-        <span class="gem">0.8</span><span class="free-space">0.2</span>
-      </div>
-    </section>
-  </div>
-
-  <div class="story-outcome">
-    <p><strong>This case earns 7.</strong><br>The gem leaves 0.2 capacity free. The coins were discarded when the gold arrived.</p>
-    <p><strong>Offline optimal is 8.</strong><br>Keep one silver coin for the gem. Their weights sum to 1.</p>
-  </div>
-</div>
-
-<!--
-**00:25–01:10 · 00:45**
-
-先讲完整问题。每次到达一种有重量和价值的物品，背包容量为 1，目标是让输入结束时的总价值最大。图中的数字是讲解用的例子。沿箭头读一次可能的决策：五枚银币值 5，两块金块值 6，换成宝石后值 7。余下 0.2 正好能放一枚银币，可银币在换金块时就已丢弃。提前知道会有宝石的人可以保留一枚银币，最后拿到价值 8。
--->
+---
+src: ./src/related.md
+---
 
 ---
 
-<div class="section-band">Related work</div>
-
-<header class="slide-head">
-  <h1>Related work</h1>
-</header>
-
-<div style="display: flex; flex-direction: column; gap: 1.5rem;">
-  <section>
-    <h2>Online Unbounded Knapsack <a href="#ref-1" class="citation ref-box" data-ref="1"></a></h2>
-    <p>Take any number of copies at each arrival. Packed items stay in the bag.</p>
-    <p>Best deterministic ratio ($v=w$) is $2$ <a href="#ref-1" class="citation ref-box" data-ref="1"></a>.</p>
-  </section>
-  <section>
-    <h2>Online Knapsack with Removal <a href="#ref-2" class="citation ref-box" data-ref="2"></a></h2>
-    <p>Take at most one copy at each arrival. Discard packed items for free.</p>
-    <p>Best deterministic ratio ($v=w$) is $\varphi\approx1.618$ <a href="#ref-2" class="citation ref-box" data-ref="2"></a>.</p>
-  </section>
-</div>
-<p class="related-result">On general inputs, only the combined model has a finite deterministic competitive ratio <a href="#ref-1" class="citation ref-box" data-ref="1"></a><a href="#ref-5" class="citation ref-box" data-ref="5"></a>.</p>
-
-<!-- <section class="related-reading">
-  <h2>References</h2>
-  <ul class="grid-2 related-papers">
-    <li>
-      <a href="https://link.springer.com/article/10.1007/s00224-025-10215-0" target="_blank" rel="noopener">Online Unbounded Knapsack</a>
-      <span>Böckenhauer et al. (2025)</span>
-    </li>
-    <li>
-      <a href="https://link.springer.com/chapter/10.1007/3-540-45465-9_26" target="_blank" rel="noopener">Removable Online Knapsack Problems</a>
-      <span>Iwama &amp; Taketomi (2002)</span>
-    </li>
-    <li>
-      <a href="https://doi.org/10.1016/j.ipl.2010.08.013" target="_blank" rel="noopener">Online Knapsack with Resource Augmentation</a>
-      <span>Iwama &amp; Zhang (2010)</span>
-    </li>
-    <li>
-      <a href="https://doi.org/10.1016/j.tcs.2014.10.017" target="_blank" rel="noopener">Randomized Algorithms for Online Knapsack Problems</a>
-      <span>Han, Kawase &amp; Makino (2015)</span>
-    </li>
-    <li>
-      <a href="https://www.research-collection.ethz.ch/items/bb9a5d4b-5bf4-467e-a8d8-8e8688bcb4a8" target="_blank" rel="noopener">Untrusted Predictions for Knapsack Problem Variants</a>
-      <span>Hächler (2025), ETH Zurich thesis</span>
-    </li>
-  </ul>
-</section> -->
-
-<footer class="page-note"><SlideCurrentNo /> / <SlidesTotal /></footer>
-
-<!--
-**04:20–05:15 · 00:55**
-
-先对照两种早先模型。Unbounded 可以在到达时重复装入，但之后不能移除，等比例确定性比 2 来自 Böckenhauer 等。0–1 with removal 每次到达只提供一件，却可以丢弃袋中物品，等比例确定性比 φ 来自 Iwama 和 Taketomi。两种模型在一般确定性情形都没有有限竞争比，这就引出本文结合两条规则后发生的变化。各论文可从题名点开。
--->
-<style>
-/* 自动渲染方框引用编号 [1], [2]... 并保持原 .citation 视觉风格 */
-a.ref-box {
-  display: inline-block;
-  text-decoration: none;
-  color: inherit;
-  cursor: pointer;
-  transition: opacity 0.15s ease, transform 0.15s ease;
-}
-
-a.ref-box::after {
-  content: "[" attr(data-ref) "]";
-}
-
-/* 鼠标悬停时的轻微高亮反馈 */
-a.ref-box:hover {
-  opacity: 0.8;
-  text-decoration: underline;
-}
-
-/* 参考文献列表自动按顺序生成 [1] ~ [5] */
-ol.ref-list {
-  list-style: none;
-  padding-left: 0;
-  counter-reset: bib-item;
-}
-ol.ref-list li {
-  counter-increment: bib-item;
-  padding-left: 2.2rem;
-  text-indent: -2.2rem;
-}
-ol.ref-list li::before {
-  content: "[" counter(bib-item) "] ";
-  font-weight: 700;
-}
-</style>
-
----
-
-<div class="slide-head compact-head">
-  <div>
-    <div class="eyebrow">Table 1 · Gehnen, Güven &amp; Stocker</div>
-    <h1>Competitive ratios across the three models</h1>
-  </div>
-</div>
-
-<div class="table-wrap comparison-table">
-<table>
-  <thead>
-    <tr>
-      <th rowspan="2">Variant</th>
-      <th colspan="2">Unbounded with Removal</th>
-      <th colspan="2">Unbounded <a id="cite-1" href="#ref-1" class="citation ref-box" data-ref="1"></a></th>
-      <th colspan="2">With Removal</th>
-    </tr>
-    <tr>
-      <th>lower bound</th>
-      <th>upper bound</th>
-      <th>l.b.</th>
-      <th>u.b.</th>
-      <th>l.b.</th>
-      <th>u.b.</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>prop. det.</td>
-      <td>$3/2$ <span class="citation">(Lemma 3)</span></td>
-      <td>$3/2$ <span class="citation">(Lemma 2)</span></td>
-      <td colspan="2">$2$</td>
-      <td colspan="2">$1.618$ <a id="cite-2" href="#ref-2" class="citation ref-box" data-ref="2"></a></td>
-    </tr>
-    <tr>
-      <td>prop. rand.</td>
-      <td>$6/5$ <span class="citation">(Lemma 4)</span></td>
-      <td>$4/3$ <span class="citation">(Thm. 1)</span></td>
-      <td>$1.6931$</td>
-      <td>$1.7353$</td>
-      <td>$1.2695$ <a id="cite-3" href="#ref-3" class="citation ref-box" data-ref="3"></a></td>
-      <td>$10/7$ <a id="cite-4" href="#ref-4" class="citation ref-box" data-ref="4"></a></td>
-    </tr>
-    <tr>
-      <td>general det.</td>
-      <td class="emphasis-row">$S_\infty$ <span class="citation">(Thm. 3)</span></td>
-      <td class="emphasis-row">$S_\infty$ <span class="citation">(Thm. 2)</span></td>
-      <td colspan="2">$\infty$</td>
-      <td colspan="2">$\infty$ <a id="cite-5" href="#ref-5" class="citation ref-box" data-ref="5"></a></td>
-    </tr>
-    <tr>
-      <td>general rand.</td>
-      <td>$6/5$ <span class="citation">(Lemma 4)</span></td>
-      <td>$S_\infty$ <span class="citation">(Thm. 2)</span></td>
-      <td colspan="2">$\infty$</td>
-      <td>$1.3679$ <a id="cite-4" href="#ref-4" class="citation ref-box" data-ref="4"></a></td>
-      <td>$2$ <a id="cite-4" href="#ref-4" class="citation ref-box" data-ref="4"></a></td>
-    </tr>
-  </tbody>
-</table>
-</div>
-
-<div class="table-notes">
-  <p><strong>$S_\infty\approx1.6910$</strong>, which was previously shown to be the (asymptotic) competitive ratio of the Harmonic algorithm for Bin-Packing <a id="cite-6" href="#ref-6" class="citation ref-box" data-ref="6"></a></p>
-   <!-- A merged cell gives an exact ratio or indicates that no finite ratio exists. -->
-  <!-- <p>General randomized bounds are inherited from the proportional lower bound and deterministic upper bound.</p> -->
-</div>
-
-<footer class="page-note"><SlideCurrentNo /> / <SlidesTotal /></footer>
-
-<!--
-**05:15–06:30 · 01:15**
-
-先按列读模型，再按行读等比例/一般与确定性/随机化。合并格表示确切值或无有限比。着重对照三行：等比例确定性的 3/2，等比例随机化的 6/5 到 4/3，以及一般确定性的 S∞。最后一行的两个端点分别继承等比例的下界与一般确定性的上界。
--->
-
-<style>
-/* 自动渲染方框引用编号 [1], [2]... 并保持原 .citation 视觉风格 */
-a.ref-box {
-  display: inline-block;
-  text-decoration: none;
-  color: inherit;
-  cursor: pointer;
-  transition: opacity 0.15s ease, transform 0.15s ease;
-}
-
-a.ref-box::after {
-  content: "[" attr(data-ref) "]";
-}
-
-/* 鼠标悬停时的轻微高亮反馈 */
-a.ref-box:hover {
-  opacity: 0.8;
-  text-decoration: underline;
-}
-
-/* 参考文献列表自动按顺序生成 [1] ~ [5] */
-ol.ref-list {
-  list-style: none;
-  padding-left: 0;
-  counter-reset: bib-item;
-}
-ol.ref-list li {
-  counter-increment: bib-item;
-  padding-left: 2.2rem;
-  text-indent: -2.2rem;
-}
-ol.ref-list li::before {
-  content: "[" counter(bib-item) "] ";
-  font-weight: 700;
-}
-</style>
-
----
-layout: default
----
-
-# References
-
-<ol class="ref-list text-lg space-y-4 leading-relaxed">
-  <li id="ref-1">H.-J. Böckenhauer, M. Gehnen, J. Hromkovič, R. Klasing, D. Komm, H. Lotze, D. Mock, P. Rossmanith, and M. Stocker. <em>Online unbounded knapsack</em>. Theory of Computing Systems, 69(1):1–25, 2025. <a href="#cite-1" class="text-xs opacity-60">↩</a></li>
-  <li id="ref-2">K. Iwama and S. Taketomi. <em>Removable online knapsack problems</em>. In ICALP 2002, LNCS 2380, pp. 293–305. Springer, 2002. <a href="#cite-2" class="text-xs opacity-60">↩</a></li>
-  <li id="ref-3">V. Hächler. <em>Untrusted predictions for knapsack problem variants</em>. Bachelor's Thesis, ETH Zurich, 2025. <a href="#cite-3" class="text-xs opacity-60">↩</a></li>
-  <li id="ref-4">X. Han, Y. Kawase, and K. Makino. <em>Randomized algorithms for online knapsack problems</em>. Theoretical Computer Science, 562:395–405, 2015. <a href="#cite-4" class="text-xs opacity-60">↩</a></li>
-  <li id="ref-5">K. Iwama and G. Zhang. <em>Online knapsack with resource augmentation</em>. Information Processing Letters, 110(22):1016–1020, 2010. <a href="#cite-5" class="text-xs opacity-60">↩</a></li>
-  <li id="ref-6">C. C. Lee and D. T. Lee. <em>A simple on-line bin-packing algorithm</em>. Journal of the ACM, 32(3):562–572, 1985. <a href="#cite-6" class="text-xs opacity-60">↩</a></li>
-</ol>
-
-
----
-
-<header class="slide-head">
-  <h1>Three rules of the model</h1>
-</header>
-
-<div class="grid-3 keyword-rules">
-  <section>
-    <h2>Online</h2>
-    <p>Future arrivals and the stopping time are unknown. You can take new copies only from the current arrival.</p>
-  </section>
-  <section>
-    <h2>Unbounded</h2>
-    <p>Each arrival offers unlimited copies of its type. Choose how many to take, subject to capacity.</p>
-  </section>
-  <section>
-    <h2>With removal</h2>
-    <p>Discard packed items for free. Discarded copies cannot be retrieved from an earlier arrival.</p>
-  </section>
-</div>
-
-<section class="arrival-update">
-  <h2>When the gem arrives</h2>
-  <div class="hoard-sequence update-sequence">
-    <div>
-      <h3>Two gold bars in the bag</h3>
-      <div class="hoard-packing" role="img" aria-label="The two gold bars occupy the entire bag">
-        <span class="gold-bar">0.5</span><span class="gold-bar">0.5</span>
-      </div>
-    </div>
-    <span class="hoard-arrow" aria-hidden="true">→</span>
-    <div>
-      <h3>Remove both bars</h3>
-      <div class="hoard-packing" role="img" aria-label="The whole bag is now empty">
-        <span class="free-space">1.0 free</span>
-      </div>
-    </div>
-    <span class="hoard-arrow" aria-hidden="true">→</span>
-    <div>
-      <h3>Pack the gem</h3>
-      <div class="hoard-packing" role="img" aria-label="The gem occupies 0.8 and leaves 0.2 free">
-        <span class="gem">0.8</span><span class="free-space">0.2</span>
-      </div>
-    </div>
-  </div>
-  <p class="caption update-note">The paper describes one add-then-remove update. Capacity is checked on the resulting packing. </p>
-</section>
-
-<footer class="page-note"><SlideCurrentNo /> / <SlidesTotal /></footer>
-
-<!--
-**01:10–02:05 · 00:55**
-
-把标题中的三个词拆开讲。Online 指前缀已知、未来和终止时间未知，只能在当前到达时取新副本。Unbounded 指每种物品有任意多份可取，仍受容量限制。With removal 指袋内的旧副本可以免费丢弃。接着沿图指一次实际操作：看见宝石，取出两块金块，再放入宝石。论文在预备知识里用先加入再移除来描述同一次状态更新。只要最终状态相同且可行，先取出不保留的旧副本，再放进决定保留的新副本，就得到同一个结果。
--->
-
----
-
-<div class="section-band">Related work</div>
-
-<header class="slide-head">
-  <h1>Related work</h1>
-</header>
-
-<div style="display: flex; flex-direction: column; gap: 1.5rem;">
-  <section>
-    <h2>Online Unbounded Knapsack <a href="#ref-1" class="citation ref-box" data-ref="1"></a></h2>
-    <p>Take any number of copies at each arrival. Packed items stay in the bag.</p>
-    <p>Best deterministic ratio ($v=w$) is $2$ <a href="#ref-1" class="citation ref-box" data-ref="1"></a>.</p>
-  </section>
-  <section>
-    <h2>Online Knapsack with Removal <a href="#ref-2" class="citation ref-box" data-ref="2"></a></h2>
-    <p>Take at most one copy at each arrival. Discard packed items for free.</p>
-    <p>Best deterministic ratio ($v=w$) is $\varphi\approx1.618$ <a href="#ref-2" class="citation ref-box" data-ref="2"></a>.</p>
-  </section>
-</div>
-<p class="related-result">On general inputs, only the combined model has a finite deterministic competitive ratio <a href="#ref-1" class="citation ref-box" data-ref="1"></a><a href="#ref-5" class="citation ref-box" data-ref="5"></a>.</p>
-
-
-<footer class="page-note"><SlideCurrentNo /> / <SlidesTotal /></footer>
-
-<!--
-**04:20–05:15 · 00:55**
-
-先对照两种早先模型。Unbounded 可以在到达时重复装入，但之后不能移除，等比例确定性比 2 来自 Böckenhauer 等。0–1 with removal 每次到达只提供一件，却可以丢弃袋中物品，等比例确定性比 φ 来自 Iwama 和 Taketomi。两种模型在一般确定性情形都没有有限竞争比，这就引出本文结合两条规则后发生的变化。各论文可从题名点开。
--->
-<style>
-/* 自动渲染方框引用编号 [1], [2]... 并保持原 .citation 视觉风格 */
-a.ref-box {
-  display: inline-block;
-  text-decoration: none;
-  color: inherit;
-  cursor: pointer;
-  transition: opacity 0.15s ease, transform 0.15s ease;
-}
-
-a.ref-box::after {
-  content: "[" attr(data-ref) "]";
-}
-
-/* 鼠标悬停时的轻微高亮反馈 */
-a.ref-box:hover {
-  opacity: 0.8;
-  text-decoration: underline;
-}
-
-/* 参考文献列表自动按顺序生成 [1] ~ [5] */
-ol.ref-list {
-  list-style: none;
-  padding-left: 0;
-  counter-reset: bib-item;
-}
-ol.ref-list li {
-  counter-increment: bib-item;
-  padding-left: 2.2rem;
-  text-indent: -2.2rem;
-}
-ol.ref-list li::before {
-  content: "[" counter(bib-item) "] ";
-  font-weight: 700;
-}
-</style>
-
----
-
-<div class="slide-head compact-head">
-  <div>
-    <div class="eyebrow">Table 1 · Gehnen, Güven &amp; Stocker</div>
-    <h1>Competitive ratios across the three models</h1>
-  </div>
-</div>
-
-<div class="table-wrap comparison-table">
-<table>
-  <thead>
-    <tr>
-      <th rowspan="2">Variant</th>
-      <th colspan="2">Unbounded with Removal</th>
-      <th colspan="2">Unbounded <a id="cite-1" href="#ref-1" class="citation ref-box" data-ref="1"></a></th>
-      <th colspan="2">With Removal</th>
-    </tr>
-    <tr>
-      <th>lower bound</th>
-      <th>upper bound</th>
-      <th>l.b.</th>
-      <th>u.b.</th>
-      <th>l.b.</th>
-      <th>u.b.</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>prop. det.</td>
-      <td>$3/2$ <span class="citation">(Lemma 3)</span></td>
-      <td>$3/2$ <span class="citation">(Lemma 2)</span></td>
-      <td colspan="2">$2$</td>
-      <td colspan="2">$1.618$ <a id="cite-2" href="#ref-2" class="citation ref-box" data-ref="2"></a></td>
-    </tr>
-    <tr>
-      <td>prop. rand.</td>
-      <td>$6/5$ <span class="citation">(Lemma 4)</span></td>
-      <td>$4/3$ <span class="citation">(Thm. 1)</span></td>
-      <td>$1.6931$</td>
-      <td>$1.7353$</td>
-      <td>$1.2695$ <a id="cite-3" href="#ref-3" class="citation ref-box" data-ref="3"></a></td>
-      <td>$10/7$ <a id="cite-4" href="#ref-4" class="citation ref-box" data-ref="4"></a></td>
-    </tr>
-    <tr>
-      <td>general det.</td>
-      <td class="emphasis-row">$S_\infty$ <span class="citation">(Thm. 3)</span></td>
-      <td class="emphasis-row">$S_\infty$ <span class="citation">(Thm. 2)</span></td>
-      <td colspan="2">$\infty$</td>
-      <td colspan="2">$\infty$ <a id="cite-5" href="#ref-5" class="citation ref-box" data-ref="5"></a></td>
-    </tr>
-    <tr>
-      <td>general rand.</td>
-      <td>$6/5$ <span class="citation">(Lemma 4)</span></td>
-      <td>$S_\infty$ <span class="citation">(Thm. 2)</span></td>
-      <td colspan="2">$\infty$</td>
-      <td>$1.3679$ <a id="cite-4" href="#ref-4" class="citation ref-box" data-ref="4"></a></td>
-      <td>$2$ <a id="cite-4" href="#ref-4" class="citation ref-box" data-ref="4"></a></td>
-    </tr>
-  </tbody>
-</table>
-</div>
-
-<div class="table-notes">
-  <p><strong>$S_\infty\approx1.6910$</strong>, which was previously shown to be the (asymptotic) competitive ratio of the Harmonic algorithm for Bin-Packing <a id="cite-6" href="#ref-6" class="citation ref-box" data-ref="6"></a></p>
-   <!-- A merged cell gives an exact ratio or indicates that no finite ratio exists. -->
-  <!-- <p>General randomized bounds are inherited from the proportional lower bound and deterministic upper bound.</p> -->
-</div>
-
-<footer class="page-note"><SlideCurrentNo /> / <SlidesTotal /></footer>
-
-<!--
-**05:15–06:30 · 01:15**
-
-先按列读模型，再按行读等比例/一般与确定性/随机化。合并格表示确切值或无有限比。着重对照三行：等比例确定性的 3/2，等比例随机化的 6/5 到 4/3，以及一般确定性的 S∞。最后一行的两个端点分别继承等比例的下界与一般确定性的上界。
--->
-
-<style>
-/* 自动渲染方框引用编号 [1], [2]... 并保持原 .citation 视觉风格 */
-a.ref-box {
-  display: inline-block;
-  text-decoration: none;
-  color: inherit;
-  cursor: pointer;
-  transition: opacity 0.15s ease, transform 0.15s ease;
-}
-
-a.ref-box::after {
-  content: "[" attr(data-ref) "]";
-}
-
-/* 鼠标悬停时的轻微高亮反馈 */
-a.ref-box:hover {
-  opacity: 0.8;
-  text-decoration: underline;
-}
-
-/* 参考文献列表自动按顺序生成 [1] ~ [5] */
-ol.ref-list {
-  list-style: none;
-  padding-left: 0;
-  counter-reset: bib-item;
-}
-ol.ref-list li {
-  counter-increment: bib-item;
-  padding-left: 2.2rem;
-  text-indent: -2.2rem;
-}
-ol.ref-list li::before {
-  content: "[" counter(bib-item) "] ";
-  font-weight: 700;
-}
-</style>
-
----
+<div class="section-band">Preliminaries</div>
 
 <header class="slide-head">
   <h1>Preliminaries</h1>
@@ -615,7 +120,7 @@ ol.ref-list li::before {
   <p>After arrival $t$, the multiset $S_t$ holds the old copies we keep and the new copies of $x_t$ we take.</p>
   <div class="grid-2 plain-columns model-criteria">
     <section>
-      <h2>Capacity at each arrival</h2>
+      <h2>Feasibility</h2>
       $$w(S_t)=\sum_{x\in S_t}w(x)\le 1.$$
     </section>
     <section>
@@ -658,34 +163,37 @@ ol.ref-list li::before {
   <h1>Strict competitive ratio</h1>
 </header>
 
-<p class="benchmark-intro"><strong>Offline benchmark.</strong> $\mathrm{Opt}(I)$ knows all arrivals and maximizes $v(S)$ over feasible packings.</p>
-<p>The competitive ratio is the infimum of $c\ge1$ for which the corresponding bound holds for every $I$.</p>
+<section class="benchmark-intro">
+  <p><strong>Offline $\mathrm{Opt}(I)$:</strong> Knows the entire input $I$ upfront and picks a maximum-value feasible packing.</p>
+  <p><strong>Competitive ratio ($\mathrm{CR}$):</strong> Infimum of $c \ge 1$ holding for <em>all</em> $I$ .</p>
+</section>
 
 <div class="grid-2 plain-columns after-notation">
   <section>
     <h2>Deterministic</h2>
-    $$c\,v(\mathrm{Alg}(I))\ge v(\mathrm{Opt}(I))$$
+    $$c \cdot v(\mathrm{Alg}(I)) \ge v(\mathrm{Opt}(I))$$
   </section>
   <section>
     <h2>Randomized</h2>
-    $$c\,\mathbb E[v(\mathrm{Alg}(I))]\ge v(\mathrm{Opt}(I))$$
-    <p>For fixed $I$, average over the random bits.</p>
+    $$c \cdot \mathbb{E}[v(\mathrm{Alg}(I))] \ge v(\mathrm{Opt}(I))$$
+    <p class="sub-note">Expectation over algorithm's random bits (for fixed $I$).</p>
   </section>
 </div>
 
+<hr class="subtle-divider" />
+
 <div class="grid-2 plain-columns follow-up">
-  <section><h2>Algorithm upper bound</h2><p>Show $\mathrm{CR}(\mathrm{Alg})\le c$ for one algorithm.</p></section>
-  <section><h2>Problem lower bound</h2><p>Show $\mathrm{CR}^{*}=\inf_{\mathrm{Alg}}\mathrm{CR}(\mathrm{Alg})\ge c$.</p></section>
+  <section>
+    <h3>Algorithm upper bound</h3>
+    <p>Design one $\mathrm{Alg}$ and prove $\mathrm{CR}(\mathrm{Alg}) \le c$.</p>
+  </section>
+  <section>
+    <h3>Problem lower bound</h3>
+    <p>Prove $\mathrm{CR}^* = \inf \mathrm{CR}(\mathrm{Alg}) \ge c$ for <em>all</em> $\mathrm{Alg}$.</p>
+  </section>
 </div>
-<!-- <p class="plain-note">The strict definition allows no additive constant.</p> -->
 
 <footer class="page-note"><SlideCurrentNo /> / <SlidesTotal /></footer>
-
-<!--
-**03:15–04:20 · 01:05**
-
-先定义比较对象。离线 Opt 预先知道整条相同的输入，能在全部到达过的类型中选择最高价值的可行组合。回想第二页的宝石加银币。再从 c·ALG≥OPT 读定义：每一份输入都要达到至少 OPT/c，竞争比越接近 1 越好。随机情形先固定输入，再对算法内部随机位取期望。区分给某个算法证明上界，与给所有算法证明问题下界。本文的 strict 指不允许加一个补偿常数。
--->
 
 ---
 
