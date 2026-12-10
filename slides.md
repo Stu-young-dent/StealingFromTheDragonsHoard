@@ -101,12 +101,12 @@ layout: default
 
 ---
 
-<div class="section-open opening-example">
+<div class="slide-head">
   <div class="section-no">Problem introduction</div>
-  <h1>Maximize the value in the bag</h1>
-  <p class="lead">Item types arrive one at a time, each with a weight and a value. Keep the packing within capacity 1 and maximize its value when arrivals stop.</p>
+  <h1>Stealing From the Dragon’s Hoard</h1>
+  <!-- <p class="lead">Item types arrive one at a time, each with a weight and a value. Keep the packing within capacity 1 and maximize its value when arrivals stop.</p> -->
 
-  <p class="example-key">One possible run in the dragon’s hoard. Block widths show weights.</p>
+  <!-- <p class="example-key">One possible run in the dragon’s hoard. Block widths show weights.</p> -->
   <div class="hoard-sequence">
     <section>
       <h2>Silver coins</h2>
@@ -134,8 +134,8 @@ layout: default
   </div>
 
   <div class="story-outcome">
-    <p><strong>This run earns 7.</strong><br>The gem leaves 0.2 free. The coins were discarded when the gold arrived.</p>
-    <p><strong>With hindsight, you can earn 8.</strong><br>Keep one silver coin for the gem. Their weights sum to 1.</p>
+    <p><strong>This case earns 7.</strong><br>The gem leaves 0.2 capacity free. The coins were discarded when the gold arrived.</p>
+    <p><strong>Offline optimal is 8.</strong><br>Keep one silver coin for the gem. Their weights sum to 1.</p>
   </div>
 </div>
 
@@ -440,7 +440,7 @@ ol.ref-list li::before {
 </div>
 
 <div class="table-notes">
-  <p><strong>$S_\infty\approx1.6910$.</strong></p>
+  <p><strong>$S_\infty\approx1.6910$</strong>, which was previously shown to be the (asymptotic) competitive ratio of the Harmonic algorithm for Bin-Packing <a id="cite-6" href="#ref-6" class="citation ref-box" data-ref="6"></a></p>
    <!-- A merged cell gives an exact ratio or indicates that no finite ratio exists. -->
   <!-- <p>General randomized bounds are inherited from the proportional lower bound and deterministic upper bound.</p> -->
 </div>
@@ -502,6 +502,7 @@ layout: default
   <li id="ref-3">V. Hächler. <em>Untrusted predictions for knapsack problem variants</em>. Bachelor's Thesis, ETH Zurich, 2025. <a href="#cite-3" class="text-xs opacity-60">↩</a></li>
   <li id="ref-4">X. Han, Y. Kawase, and K. Makino. <em>Randomized algorithms for online knapsack problems</em>. Theoretical Computer Science, 562:395–405, 2015. <a href="#cite-4" class="text-xs opacity-60">↩</a></li>
   <li id="ref-5">K. Iwama and G. Zhang. <em>Online knapsack with resource augmentation</em>. Information Processing Letters, 110(22):1016–1020, 2010. <a href="#cite-5" class="text-xs opacity-60">↩</a></li>
+  <li id="ref-6">C. C. Lee and D. T. Lee. <em>A simple on-line bin-packing algorithm</em>. Journal of the ACM, 32(3):562–572, 1985. <a href="#cite-6" class="text-xs opacity-60">↩</a></li>
 </ol>
 
 
@@ -621,13 +622,13 @@ layout: default
     <h2>Case 1: All items $x > \frac{1}{2}$</h2>
     <p class="suffix">No two items fit together in the knapsack.</p>
     <p>$\mathrm{Simple}$ maintains the single heaviest item.</p>
-    <p class="gain" style="margin-top: auto;">$v(\mathrm{Simple}) = v(\mathrm{Opt}) \implies \mathrm{CR} = 1$</p>
+    <p class="gain" style="margin-top: auto;">$v(\mathrm{Simple}) = v(\mathrm{Opt})$</p>
   </section>
 
   <!-- Case 2：存在物品 <= 1/2（在此处引入 Lemma 1） -->
   <section class="branch" v-click>
-    <h2>Case 2: First item $x \le \frac{1}{2}$</h2>
-    <p class="suffix">$\mathrm{Simple}$ packs $\lfloor 1/x \rfloor$ copies of $x$ and halts.</p>
+    <h2>Case 2: $\exists$$x \le \frac{1}{2}$</h2>
+    <p class="suffix">Pack $\lfloor 1/x \rfloor$ copies of $x$ and ignore all further items.</p>
         <div style="background: rgba(255,255,255,0.06); border: 1px dashed currentColor; border-radius: 0.5rem; padding: 0.6rem 0.8rem; margin: 0.5rem 0; font-size: 0.85em;">
       <strong>Lemma 1:</strong> For $0 < x \le \frac{1}{n}$,
       $$x \cdot \lfloor 1/x \rfloor = \frac{\lfloor 1/x \rfloor}{1/x} \ge \frac{n}{n+1} \xrightarrow{n=2} \frac{2}{3}$$
