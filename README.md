@@ -55,5 +55,16 @@ The exporters use the bundled `@sparticuz/chromium` binary through `scripts/expo
 - [PDF](online-unbounded-knapsack.pdf)
 - [PowerPoint](online-unbounded-knapsack.pptx)
 
+## Releases
+
+GitHub Actions exports both formats and publishes them to GitHub Releases. Push a tag starting with `v`:
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+The workflow attaches `online-unbounded-knapsack.pdf` and `online-unbounded-knapsack.pptx` to the release for that tag. You can also start it manually from the **Actions** tab: enter a tag to create or update a release, or leave the tag empty to build the files as workflow artifacts only.
+
 The source of the deck is `slides.md`. Global typography and presentation layouts are in `styles/index.css`. Local SVG artwork and fonts are under `public/`.
 
