@@ -65,7 +65,7 @@
   <section>
     <h2>Randomized</h2>
     $$c \cdot \mathbb{E}[v(\mathrm{Alg}(I))] \ge v(\mathrm{Opt}(I))$$
-    <p class="sub-note">Expectation over algorithm's random bits (for fixed $I$).</p>
+    <p class="sub-note">Expectation over algorithm's random bits (for a fixed $I$).</p>
   </section>
 </div>
 

@@ -1,10 +1,8 @@
 <div class="slide-head">
   <div class="section-no">Problem introduction</div>
-  <h1>Stealing From the Dragon’s Hoard</h1>
-  <!-- <p class="lead">Item types arrive one at a time, each with a weight and a value. Keep the packing within capacity 1 and maximize its value when arrivals stop.</p> -->
+    <h1>Stealing From the Dragon’s Hoard</h1>
 
-  <!-- <p class="example-key">One possible run in the dragon’s hoard. Block widths show weights.</p> -->
-  <div class="hoard-sequence">
+<div class="hoard-sequence" style="margin-top: 2.5rem;">
     <section>
       <h2>Silver coins</h2>
       <p>Value 1 per coin</p>
@@ -30,7 +28,7 @@
     </section>
   </div>
 
-  <div class="story-outcome">
+  <div class="story-outcome" style="margin-top: 4rem;">
     <p><strong>This case earns 7.</strong><br>The gem leaves 0.2 capacity free. The coins were discarded when the gold arrived.</p>
     <p><strong>Offline optimal is 8.</strong><br>Keep one silver coin for the gem. Their weights sum to 1.</p>
   </div>
@@ -47,7 +45,7 @@
   <h1>Three rules of the model</h1>
 </header>
 
-<div class="grid-3 keyword-rules">
+<div class="grid-3 keyword-rules" style="margin-top: 4rem;">
   <section>
     <h2>Online</h2>
     <p>Future arrivals and the stopping time are unknown. You can take new copies only from the current arrival.</p>
@@ -62,7 +60,7 @@
   </section>
 </div>
 
-<section class="arrival-update">
+<section class="arrival-update" style="margin-top: 4rem;" v-click>
   <h2>When the gem arrives</h2>
   <div class="hoard-sequence update-sequence">
     <div>
