@@ -50,10 +50,22 @@ pnpm export:pdf
 pnpm export:pptx
 ```
 
-The exporters use the bundled `@sparticuz/chromium` binary through `scripts/export-deck.mjs`. Both output files show the complete content of each slide. The PowerPoint uses one slide image per page and includes the speaker notes. Use Slidev for the interactive reveals.
+The exporters use the bundled `@sparticuz/chromium` binary through `scripts/export-deck.mjs`. The PDF shows each slide in its final state, one page per slide. The PowerPoint exports every click step as a separate slide and includes the speaker notes, so advancing slides replays the reveals. It does not contain native PowerPoint animations; use Slidev for the interactive presenter view.
 
 - [PDF](online-unbounded-knapsack.pdf)
 - [PowerPoint](online-unbounded-knapsack.pptx)
+
+## Releases
+
+GitHub Actions exports both formats and publishes them to GitHub Releases. Push any tag from any branch:
+
+```bash
+git switch test
+git tag test-demo
+git push origin test-demo
+```
+
+The workflow attaches `online-unbounded-knapsack.pdf` and `online-unbounded-knapsack.pptx` to the release for that tag. You can also start it manually from the **Actions** tab: enter a tag to create or update a release, or leave the tag empty to build the files as workflow artifacts only.
 
 The source of the deck is `slides.md`. Global typography and presentation layouts are in `styles/index.css`. Local SVG artwork and fonts are under `public/`.
 

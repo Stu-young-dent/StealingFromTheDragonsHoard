@@ -1,0 +1,82 @@
+name: Build and Release Slides
+
+on:
+  push:
+    tags:
+      - "**"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to create or update (e.g. v1.0.0). Leave empty to only build artifacts."
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: slides-release-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Export PDF and PPTX
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      PDF_FILE: online-unbounded-knapsack.pdf
+      PPTX_FILE: online-unbounded-knapsack.pptx
+      # @sparticuz/chromium is a serverless Chromium build and is meant to run
+      # without the OS sandbox. The shim forwards these to Playwright.
+      PLAYWRIGHT_CHROMIUM_EXTRA_ARGS: "--no-sandbox --disable-setuid-sandbox --disable-dev-shm-usage"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # Slides use KaTeX math and local fonts; install the Chromium runtime
+      # libraries plus fonts the way Playwright expects.
+      - name: Install Chromium system dependencies
+        run: pnpm dlx playwright@1.65.2 install-deps chromium
+
+      - name: Export PDF
+        run: pnpm export:pdf
+
+      - name: Export PPTX
+        run: pnpm export:pptx
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: slides-${{ github.ref_name }}
+          path: |
+            ${{ env.PDF_FILE }}
+            ${{ env.PPTX_FILE }}
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/') || inputs.tag != ''
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag || github.ref_name }}
+          name: ${{ inputs.tag || github.ref_name }}
+          target_commitish: ${{ github.sha }}
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: |
+            ${{ env.PDF_FILE }}
+            ${{ env.PPTX_FILE }}
