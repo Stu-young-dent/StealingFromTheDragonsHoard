@@ -1,6 +1,3 @@
-
----
-
 <div class="slide-head">
   <div class="section-no">Problem introduction</div>
   <h1>Stealing From the Dragon’s Hoard</h1>
