@@ -1,4 +1,3 @@
-
 <div class="section-band">RandChoice Algorithms</div>
 
 
@@ -167,7 +166,7 @@
 <div class="slide-head">
   <div>
     <p class="eyebrow">Algorithm 2 · RandChoice</p>
-    <h1>One random bit selects the pairing rule</h1>
+    <h1>One random bit selects the strategy</h1>
   </div>
 </div>
 
@@ -185,21 +184,20 @@ for x ∈ I do
 return K</code></pre>
     <p class="caption">The pair must fit and be allowed by $A$.</p>
   </div>
-  <div class="algorithm-flow" role="group" aria-label="RandChoice strategy flow">
-    <div class="flow-question">No $G$ item has arrived</div>
-    <div class="flow-fork strategy-fork">
-      <div class="card teal strategy-lane" v-click>
-        <h3>$A_1$</h3>
-        <p><strong>Priority</strong><br>Two copies of min $S$, then max $M$, then min $L$.</p>
-        <p><strong>Allowed pair</strong><br>$S+(M\cup L)$</p>
-        <p><strong>After pairing</strong><br>Take a smaller $S$ or a larger partner if it fits.</p>
-      </div>
-      <div class="card gold strategy-lane" v-click>
-        <h3>$A_2$</h3>
-        <p><strong>Priority</strong><br>Min $L$, then two copies of min $S$, then max $M$.</p>
-        <p><strong>Allowed pair</strong><br>$S+L$</p>
-        <p><strong>After pairing</strong><br>Keep the pair unless a $G$ item arrives.</p>
-      </div>
+  <div class="algorithm-flow" role="group" aria-label="RandChoice shared loop">
+    <div class="flow-question">How the shared loop works</div>
+    <div class="card" v-click>
+      <h3>1. Flip once at the start</h3>
+      <p>Commit uniformly to $A_1$ or $A_2$ before seeing any item.</p>
+    </div>
+    <div class="card" v-click>
+      <h3>2. Stop immediately on $G$</h3>
+      <p>Pack $\mathrm{fill}(x)$ and ignore all remaining items.</p>
+    </div>
+    <div class="card" v-click>
+      <h3>3. Two states without $G$</h3>
+      <p><strong>Single-item:</strong> try to form an allowed pair; otherwise keep the highest-priority item.<br>
+      <strong>Paired:</strong> update (or freeze) according to $A$.</p>
     </div>
   </div>
 </div>
@@ -207,15 +205,100 @@ return K</code></pre>
 <footer class="page-note"><SlideCurrentNo /> / <SlidesTotal /></footer>
 
 <!--
-**15:30–17:20 · 01:50**
+**15:30–16:15 · 00:45**
 
-看左侧共享循环。只在开头投一次公平硬币；之后策略确定。当前物品与已经拿着的物品能够配对时，才允许形成混合状态。G 的停止规则永远最优先。
+先看 RandChoice 的整体框架。只在最开头投一次公平硬币，决定全程跑 A₁ 还是 A₂。
 
-[click] A₁ 优先保留 S，保留 M 时选最大，保留 L 时选最小。能形成 S+M 或 S+L 就组对。组对之后，较小的 S 留出空间，较大的搭档提高收益。
-
-[click] A₂ 优先保留最小 L，若没有 L 才从 S、M 选。只组 S+L，组对后除了 G 都忽略。引导听众认出两者分别防护小件先到与大件先到。
+[click] 之后每来一个物品，按固定顺序判断：[click] 只要遇到 G 就立刻装满并停机；[click] 否则在“单品状态”和“配对状态”之间流转——单品时优先尝试组对，组不成再按优先级留一个；组对后按对应策略决定是否继续微调。
 -->
 
+---
+
+<div class="slide-head">
+  <div>
+    <p class="eyebrow">Algorithm 2 · RandChoice · Strategy $A_1$</p>
+    <h1>$A_1$: Favor $S$ &amp; $M$, keep refining</h1>
+  </div>
+</div>
+
+<div class="algorithm-flow" role="group" aria-label="Strategy A1 flow">
+  <div class="flow-question">No $G$ item has arrived (incoming $x \in S \cup M \cup L$)</div>
+  <div class="flow-fork strategy-fork">
+    <div class="card teal strategy-lane">
+      <h3>1. Single-type ($K = \mathrm{fill}(x')$)</h3>
+      <ul>
+<li><strong>Pair first:</strong> if one of $x, x'$ is in $S$, the other in $M \cup L$, and $x + x' \le 1$, pack one copy of each ($K \leftarrow \{x, x'\}$).</li>
+        <li><strong>Else replace by priority:</strong><br>
+          $2 \times \min S \;>\; \max M \;>\; \min L$<br>
+          <span class="small">(within same class: keep smaller $S$/$L$ or larger $M$)</span>
+        </li>
+      </ul>
+    </div>
+    <div class="card teal strategy-lane" v-click>
+      <h3>2. Paired ($K = \{s, b\}$)</h3>
+      <ul>
+        <li>If $x &lt; s$: replace $s \leftarrow x$ <span class="small">(free space)</span>.</li>
+        <li>Else if $x &gt; b$ and $x + s \le 1$: replace $b \leftarrow x$ <span class="small">(raise value)</span>.</li>
+        <li>Else ignore $x$.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<footer class="page-note"><SlideCurrentNo /> / <SlidesTotal /></footer>
+
+<!--
+**16:15–16:50 · 00:35**
+
+先看策略 A₁，把它看成只有“单品”和“配对”两个状态的极简状态机。
+
+左边是单品状态：第一步先看能不能凑成 S+M 或 S+L，能装下就直接组对；配不成，再按“两个最小 S > 最大 M > 最小 L”的优先级决定换不换（同类里 S 和 L 留小的，M 留大的）。
+
+[click] 右边是配对状态：一旦配成一对，还能继续微调——来更小的 S 就换掉小件腾空间，来更大的搭档且装得下就换掉大件提价值。
+-->
+
+---
+
+<div class="slide-head">
+  <div>
+    <p class="eyebrow">Algorithm 2 · RandChoice · Strategy $A_2$</p>
+    <h1>$A_2$: Favor $L$, freeze once paired</h1>
+  </div>
+</div>
+
+<div class="algorithm-flow" role="group" aria-label="Strategy A2 flow">
+  <div class="flow-question">No $G$ item has arrived (incoming $x \in S \cup M \cup L$)</div>
+  <div class="flow-fork strategy-fork">
+    <div class="card gold strategy-lane">
+      <h3>1. Single-type ($K = \mathrm{fill}(x')$)</h3>
+      <ul>
+<li><strong>Pair first:</strong> if one of $x, x'$ is in $S$, the other in $L$ <em>(no $M$)</em>, and $x + x' \le 1$, pack one copy of each ($K \leftarrow \{x, x'\}$).</li>
+        <li><strong>Else replace by priority:</strong><br>
+          $\min L \;>\; 2 \times \min S \;>\; \max M$<br>
+          <span class="small">(within same class: keep smaller $L$/$S$ or larger $M$)</span>
+        </li>
+      </ul>
+    </div>
+    <div class="card gold strategy-lane" v-click>
+      <h3>2. Paired ($K = \{s, b\}$)</h3>
+      <ul>
+        <li><strong>Freeze:</strong> ignore all further $x \notin G$.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<footer class="page-note"><SlideCurrentNo /> / <SlidesTotal /></footer>
+
+<!--
+**16:50–17:20 · 00:30**
+
+再看对称的策略 A₂，专门防大件 L 先到。
+
+左边是单品状态：第一步只认 S+L 的配对（不和 M 配）；配不成，按“最小 L > 两个最小 S > 最大 M”的优先级替换。
+
+[click] 右边是配对状态：一旦配成一对，就直接躺平，除了 G 之外什么都不换。
+-->
 ---
 
 <div class="slide-head">
@@ -270,6 +353,8 @@ return K</code></pre>
 [click] 所以只需处理 Opt 超过 3/4。没有 G 时，一个物品或两份 S 都达不到；可行的 Opt 必须取 S 再配 M 或 L。
 -->
 
+<!-- 不好证的情形 -->
+
 ---
 
 <div class="slide-head">
@@ -280,34 +365,35 @@ return K</code></pre>
 </div>
 
 <div class="case-context">
-  <p>Assume no $G$ arrives, the instance is nonempty, and $v(\mathrm{Opt})&gt;3/4$. The latter implies that Opt contains $s\in S$ and $b\in M\cup L$.</p>
+  <p>Assume no $G$ arrives and $v(\mathrm{Opt})&gt;3/4$, so $\mathrm{Opt}=\{s,b\}$ with $s\in S, b\in M$. Since $\frac38+\frac58=1$, <strong>every $S$ fits with every $M$</strong>.</p>
 </div>
 
 <div class="two-strategies">
   <div class="strategy-result gold">
     <div class="strategy-name">A1</div>
-    <p>It pairs one $S$ with an item of size at least $b$.</p>
+    <p>Prioritizes $S, M$ and upgrades partners </p><p>
+    $\Rightarrow$ pairs an $S$ with a partner $\ge b$.</p>
     $$
       v(A_1)\ge\frac13+b.
     $$
-    <p class="caption">Optimal value is at most $\frac38+b$.</p>
+    <p class="caption">While $v(\mathrm{Opt}) = s+b \le \frac38+b$.</p>
   </div>
   <div class="strategy-result teal">
     <div class="strategy-name">A2</div>
-    <p>The presence of an $S$ or $L$ item guarantees the $5/8$ baseline.</p>
+    <p>$s\in S$ arrives and priority is $L&gt;S&gt;M$ $\Rightarrow$ ends with $2S$ ($&gt;\frac23$), $L$ ($\ge\frac58$), or $S+L$.</p>
     $$
-      v(A_2)\ge\frac58.
-    $$
+v(A_2)\ge \min\!\left(\frac23,\,\frac58,\,\frac{23}{24}\right) = \frac58 \ge \frac58 v(\mathrm{Opt}).    $$
   </div>
 </div>
 
 <div class="proof-chain horizontal" v-click>
   <div class="chain-node">
-    <span>relative A1 guarantee</span>
-    $$
-      \frac{1/3+b}{3/8+b}
-      \ge\frac{1/3+1/2}{3/8+1/2}
-      =\frac{20}{21}.
+    <span>relative A1 guarantee ($b&gt;\frac12$)</span>
+$$
+      {v(A_1)}
+      \ge \frac{1/3+b}{3/8+b}
+      &gt; \frac{1/3+1/2}{3/8+1/2}
+      = \frac{20}{21}{v(\mathrm{Opt})}.
     $$
   </div>
   <div class="chain-arrow">⇒</div>
@@ -326,9 +412,13 @@ return K</code></pre>
 <!--
 **18:30–19:55 · 01:25**
 
-情形一：Opt 的较大成员 b 在 M。所有 S 都能与所有 M 配对。讲清两种先后：若先见 M，A₁ 在组对前会保留至少同样大的 M；若先见 S，M 到来时可直接配。已经组对时，搭档若较小也可替换为 b，因为 S+M 总可行。
+情形一：Opt 的较大成员 b 在 M。先点出关键性质：S<3/8 且 M<5/8，所以任何 S 和任何 M 都一定装得下。
 
-[click] A₁ 收益至少 1/3+b，Opt 至多 3/8+b，比例至少 20/21。A₂ 至少 5/8，而 Opt≤1。公平平均得到 265/336 倍 Opt，超过目标 3/4。
+A₁ 优先留 S 和 M，且配对后只会把搭档换大：无论 s 和 b 谁先到，最终都能拿到至少 1/3+b；而 Opt 至多 3/8+b。
+
+A₂ 不靠 M 赚钱：因为实例里出现了 s∈S，按 L>S>M 的优先级，A₂ 最终只可能是 2S（>2/3）、1个L（≥5/8）或 S+L，所以稳稳保底 5/8（而 Opt≤1）。
+
+[click] 算相对比例：(1/3+b)/(3/8+b) 随 b 递增，代入 b>1/2 得 A₁ 至少拿到 20/21 倍 Opt。与 A₂ 的 5/8 取平均，得 265/336 倍 Opt，超过目标 3/4（252/336）。
 -->
 
 ---
@@ -336,41 +426,41 @@ return K</code></pre>
 <div class="slide-head">
   <div>
     <p class="eyebrow">Theorem 1 · Cases 2 and 3</p>
-    <h1>A large partner $b\in L$</h1>
+    <h1>A large partner $b\in L$ <span style="font-size:0.65em; font-weight:normal;">(with $s+b\le 1$)</span></h1>
   </div>
 </div>
 
 <div class="grid-2 case-detail-grid">
   <div class="case-detail">
-    <div class="case-order"><strong>$s$ arrives before $b$</strong></div>
+    <div class="case-order"><strong>Case 2: $s$ arrives before $b$</strong></div>
     <div class="sequence-row">
       <span class="token gold">$s\in S$</span><span class="arrow">→</span><span class="token">$b\in L$</span>
     </div>
-    <div class="behavior-row"><b>A1</b><span>holds $s'\le s$ and can pair with $b$ or retain a larger partner</span></div>
+    <div class="behavior-row"><b>A1</b><span>keeps min $S$: holds $s'\le s$, so $s'+b\le 1$ $\Rightarrow$ pairs with $b$ (or larger)</span></div>
     $$
       v(A_1)\ge\frac13+b\ge\frac{23}{24}.
     $$
-    <div class="behavior-row"><b>A2</b><span>retains the baseline threshold</span></div>
+    <div class="behavior-row"><b>A2</b><span>$L&gt;S&gt;M$ with $s,b$ present $\Rightarrow$ ends with $2S$, $L$, or $S+L$</span></div>
     $$
       v(A_2)\ge\frac58.
     $$
-    <div class="case-result">$\mathbb E[v]\ge\frac12(\frac58+\frac{23}{24})=\frac{19}{24}>\frac34$.</div>
+    <div class="case-result">$\mathbb E[v]\ge\frac12(\frac58+\frac{23}{24})=\frac{19}{24}&gt;\frac34\ge\frac34v(\mathrm{Opt})$.</div>
   </div>
 
   <div class="case-detail gold-detail" v-click>
-    <div class="case-order"><strong>$b$ arrives before $s$</strong></div>
+    <div class="case-order"><strong>Case 3: $b$ arrives before $s$</strong></div>
     <div class="sequence-row">
       <span class="token">$b\in L$</span><span class="arrow">→</span><span class="token gold">$s\in S$</span>
     </div>
-    <div class="behavior-row"><b>A1</b><span>two $S$ copies or a mixed pair give the small-item baseline</span></div>
+    <div class="behavior-row"><b>A1</b><span>$s\in S$ arrives $\Rightarrow$ ends with $2S$ ($&gt;\frac23$) or a pair ($&gt;\frac56$)</span></div>
     $$
       v(A_1)\ge\frac23.
     $$
-    <div class="behavior-row"><b>A2</b><span>pairs with a stored $L$ no larger than $b$, unless a pair was already formed</span></div>
+    <div class="behavior-row"><b>A2</b><span>keeps min $L$: if unpaired, holds $b'\le b$, so $s+b'\le 1$ $\Rightarrow$ pairs</span></div>
     $$
       v(A_2)\ge\frac13+\frac58=\frac{23}{24}.
     $$
-    <div class="case-result">$\mathbb E[v]\ge\frac12(\frac23+\frac{23}{24})=\frac{13}{16}>\frac34$.</div>
+    <div class="case-result">$\mathbb E[v]\ge\frac12(\frac23+\frac{23}{24})=\frac{13}{16}&gt;\frac34\ge\frac34v(\mathrm{Opt})$.</div>
   </div>
 </div>
 
@@ -379,11 +469,15 @@ return K</code></pre>
 <!--
 **19:55–21:40 · 01:45**
 
-情形二：较小的 s 先到。A₁ 能保留一个不重于 s 的小件，所以 b 到来时仍可配，或者已经有更大的搭档。A₁ 至少 23/24，A₂ 至少 5/8；平均 19/24。
+情形二和三：b 是大物品 L。此时 S 和 L 不一定装得下，但因为 {s,b} 在 Opt 里，必然满足 s+b≤1。
 
-[click] 情形三：b 先到。A₂ 优先保留最小 L，到 s 时若尚未组对，手里的 L 至多和 b 一样重，必然能配。A₁ 因为出现 S，保底至少 2/3；平均 13/16。这里的两个平均都是绝对收益，Opt≤1。
+先看左边 Case 2（s 先到）：A₁ 永远留最小的 S，所以 b 到达时手里有 s'≤s，必然满足 s'+b≤1，能直接和 b 配对（或已有更大搭档），收益至少 1/3+5/8=23/24。A₂ 同样按 L>S>M 保底 5/8，平均 19/24 > 3/4。
+
+[click] 再看右边 Case 3（b 先到）：逻辑完全对称，主角换成 A₂。A₂ 优先留最小的 L，s 到达时若还没配对，手里的 b'≤b，同样满足 s+b'≤1，必然配对成功，拿至少 23/24。而 A₁ 因为见过 s，最差留 2 个 S 也有 2/3（配成对则 >5/6）。平均 13/16 > 3/4。因为 Opt≤1，绝对收益大于 3/4 直接得证。
 -->
 
+
+<!-- 上下界 -->
 ---
 
 <header class="slide-head">
@@ -416,3 +510,76 @@ return K</code></pre>
 
 [click] 区分算法本身和所有随机算法的最优竞争比。后一问题论文只夹到 [6/5,4/3]。
 -->
+
+
+<!-- 把 $A_1$ 和 $A_2$ 当成两个**只有“单品状态”和“配对状态”的极简状态机**，就非常容易看懂了。
+
+在算法最开始，抛一次硬币决定全程执行 $A_1$ 还是 $A_2$。无论选了哪一个，都有两条**通用铁律**：
+
+* **遇到好物品 $G$**：立刻清空背包，尽可能多装这个 $G$，然后**直接结束**（后面来什么都不管）。
+* **背包为空时**：来什么就尽可能多装什么（$S$ 装 2 个，$M$ 或 $L$ 装 1 个），进入**单品状态**。
+
+
+
+下面只看还没遇到 $G$、且背包不为空时，新来一个物品 $x \in S \cup M \cup L$，两个策略分别怎么操作。
+
+---
+
+### 策略 $A_1$ 的执行流程（主打 $S$ 和 $M$，配对后还能换）
+
+**1. 如果当前是【单品状态】（包里只装着同一种物品 $x'$）：**
+
+* **第一步：先看能不能配对**。如果新来的 $x$ 和包里的 $x'$ 刚好是一个 $S$、一个 $M$ 或 $L$，且加起来 $\le 1$，立刻各装 1 个，进入**配对状态**。
+* **第二步：配不成对，就按优先级 $S > M > L$ 决定要不要替换**：
+* $S$ 优先级最高，且**越小的 $S$ 越优先**（来了 $S$ 就扔掉原来的 $M/L$ 装 2 个 $S$；如果原来就是 $S$，只有更小的 $S$ 才替换）。
+* $M$ 其次，且**越大的 $M$ 越优先**（来了 $M$ 就扔掉原来的 $L$；如果原来就是 $M$，只有更大的 $M$ 才替换）。
+* $L$ 最低，且**越小的 $L$ 越优先**（只有原来也是 $L$ 且新来的更小时才替换）。
+* 其他情况：直接忽略 $x$。
+
+
+
+**2. 如果当前是【配对状态】（包里装着 $\{s, b\}$，其中 $s \in S, b \in M \cup L$）：**
+
+* 如果新来的 $x$ 比包里的 $s$ 更小（$x < s$）：用 $x$ 换掉 $s$（把小件换小，腾空间）。
+* 否则，如果新来的 $x$ 比包里的 $b$ 更大（$x > b$）且 $x + s \le 1$：用 $x$ 换掉 $b$（把大件换大，提价值）。
+* 其他情况：直接忽略 $x$。
+
+
+
+---
+
+### 策略 $A_2$ 的执行流程（主打 $L$，配成一对就躺平）
+
+**1. 如果当前是【单品状态】（包里只装着同一种物品 $x'$）：**
+
+* **第一步：先看能不能配对**。如果新来的 $x$ 和包里的 $x'$ 刚好是一个 $S$、一个 $L$（**注意：不和 $M$ 配对**），且加起来 $\le 1$，立刻各装 1 个，进入**配对状态**。
+* **第二步：配不成对，就按优先级 $L > S > M$ 决定要不要替换**：
+* $L$ 优先级最高，且**越小的 $L$ 越优先**（来了 $L$ 就扔掉原来的 $S/M$；如果原来就是 $L$，只有更小的 $L$ 才替换）。
+* $S$ 其次，且**越小的 $S$ 越优先**（来了 $S$ 就扔掉原来的 $M$ 装 2 个 $S$；如果原来就是 $S$，只有更小的 $S$ 才替换）。
+* $M$ 最低，且**越大的 $M$ 越优先**（只有原来也是 $M$ 且新来的更大时才替换）。
+* 其他情况：直接忽略 $x$。
+
+
+
+**2. 如果当前是【配对状态】（包里装着 $\{s, b\}$，其中 $s \in S, b \in L$）：**
+
+* **彻底躺平**：只要新来的不是 $G$，一律忽略，什么都不换。
+
+
+
+---
+
+### 走一遍具体例子，秒懂两者的区别
+
+假设依次来了 5 个物品：$0.55(M) \to 0.70(L) \to 0.35(S) \to 0.64(L) \to 0.34(S)$，看看 $A_1$ 和 $A_2$ 背包里的变化：
+
+| 新来物品 | $A_1$ 的操作与背包状态 | $A_2$ 的操作与背包状态 |
+| --- | --- | --- |
+| **$0.55 \in M$** | 背包为空，装入 $\to$ $\{0.55\}$ | 背包为空，装入 $\to$ $\{0.55\}$ |
+| **$0.70 \in L$** | $M$ 优先级高于 $L$，忽略 $\to$ $\{0.55\}$ | $L$ 优先级高于 $M$，替换 $\to$ $\{0.70\}$ |
+| **$0.35 \in S$** | 与 $0.55$ 配对成功（$0.90 \le 1$），进入配对状态 $\to$ $\{0.35, 0.55\}$ | 与 $0.70$ 配对超重（$1.05 > 1$）；$L$ 优先级高于 $S$，忽略 $\to$ $\{0.70\}$ |
+| **$0.64 \in L$** | 已配对，但 $0.64 > 0.55$ 且 $0.35+0.64 \le 1$，升级大件 $\to$ $\{0.35, 0.64\}$ | 同为 $L$，但 $0.64 < 0.70$，换更小的 $L$ $\to$ $\{0.64\}$ |
+| **$0.34 \in S$** | 已配对，且 $0.34 < 0.35$，换更小的 $S$ $\to$ $\{0.34, 0.64\}$ | 与 $0.64$ 配对成功（$0.98 \le 1$），进入配对状态并躺平 $\to$ $\{0.34, 0.64\}$ |
+
+一句话记住它们的区别：**$A_1$ 是“先紧着 $S$ 和 $M$ 留，凑成一对后继续微调”；$A_2$ 是“先紧着最小的 $L$ 留，只等一个 $S$ 凑成一对就收工”。**
+ -->
