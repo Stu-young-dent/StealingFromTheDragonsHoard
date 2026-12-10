@@ -304,13 +304,13 @@ return K</code></pre>
 <div class="slide-head">
   <div>
     <p class="eyebrow">Theorem 1 · Proof setup</p>
-    <h1>When does Opt need a mixed pair?</h1>
+    <h1>RandChoice is $4/3$-competitive</h1>
   </div>
 </div>
 
-<p class="goal">Target $\mathbb E[v]\ge\frac34v(\mathrm{Opt})$.</p>
+<p class="goal"><strong>Theorem 1.</strong> $\mathbb E[v(\mathrm{RandChoice})] \ge \frac34 v(\mathrm{Opt})$ for every instance $I$.</p>
 
-<div class="case-rail">
+<div class="case-rail" v-click>
   <div class="case-index">1</div>
   <div class="case-content">
     <div class="case-title"><strong>A $G$ item arrives.</strong></div>
@@ -322,38 +322,36 @@ return K</code></pre>
   <div class="case-index">2</div>
   <div class="case-content">
     <div class="case-title"><strong>All items are in $M$.</strong></div>
-    <p>Two $M$ items never fit together. Both strategies keep the largest one.</p>
+    <p>Two $M$ items never fit together. Both strategies keep the largest one (optimal).</p>
   </div>
 </div>
 
 <div class="case-rail teal" v-click>
   <div class="case-index">3</div>
   <div class="case-content">
-    <div class="case-title"><strong>No $G$, some $S$ or $L$, and $v(\mathrm{Opt})\le 3/4$.</strong></div>
-    <p>Average the guarantees from $A_1$ and $A_2$.
+<div class="case-title"><strong>There is an item from $S\cup L$ (no $G$), with $v(\mathrm{Opt})\le 3/4$.</strong></div>    <p>Always $v(A_1)\ge \frac12$ and $v(A_2)\ge \frac58$ (as $2S&gt;\frac23&gt;\frac58$):
       $\displaystyle \mathbb E[v]\ge\frac12\left(\frac12+\frac58\right)=\frac9{16}\ge\frac34v(\mathrm{Opt}).$</p>
   </div>
 </div>
 
-<div class="result-box proof-emphasis" v-click>
-  <strong>Remaining case.</strong> Without $G$, a singleton or two $S$ items give at most $3/4$. To exceed $3/4$, Opt must pair $s\in S$ with $b\in M\cup L$.
+<div class="result-box proof-emphasis" v-click><p>
+  Remaining case: <strong>$\mathrm{Opt}$ must pair $s\in S$ with $b\in M\cup L$</strong>, since single item or two $S$ items give less than $3/4$.</p><!-- no $G$ and $v(\mathrm{Opt}) &gt; 3/4$. -->
 </div>
-
 <footer class="page-note"><SlideCurrentNo /> / <SlidesTotal /></footer>
 
 <!--
 **17:20–18:30 · 01:10**
 
-第一种直接情形：只要有 G，刚才已经给出绝对收益至少 3/4。
+现在我们证明 Theorem 1：RandChoice 的期望收益至少是 3/4 倍 Opt。先排除三种简单情形：
 
-[click] 全是 M 的时候，两件 M 都超过半容量，两策略留最大的一件就是最优。
+第一种：只要实例里有 G，刚才已经证了两个策略都稳拿至少 3/4，而 Opt ≤ 1。
 
-[click] 剩余情形至少见过 S 或 L。A₁ 至少有 1/2，A₂ 至少有 5/8，因为两份 S 也有超过 2/3。若 Opt 至多 3/4，平均 9/16 已经够用。
+[click] 第二种：全是 M，两件 M 都超过 1/2 装不下，两策略都留最大的那件，直接最优。
 
-[click] 所以只需处理 Opt 超过 3/4。没有 G 时，一个物品或两份 S 都达不到；可行的 Opt 必须取 S 再配 M 或 L。
+[click] 第三种：没有 G，至少见过 S 或 L，且 Opt ≤ 3/4。此时 A₁ 保底至少 1/2，A₂ 因为见过 S 或 L 保底至少 5/8（两份 S 也有 >2/3 > 5/8），平均 9/16 正好 ≥ 3/4 × 3/4。
+
+[click] 因此只剩唯一难点：没有 G 且 Opt > 3/4。没有 G 时，单个物品或两份 S 都严格小于 3/4，所以 Opt 必然是一个 s∈S 配上一个 b∈M∪L。
 -->
-
-<!-- 不好证的情形 -->
 
 ---
 
@@ -368,42 +366,38 @@ return K</code></pre>
   <p>Assume no $G$ arrives and $v(\mathrm{Opt})&gt;3/4$, so $\mathrm{Opt}=\{s,b\}$ with $s\in S, b\in M$. Since $\frac38+\frac58=1$, <strong>every $S$ fits with every $M$</strong>.</p>
 </div>
 
+
 <div class="two-strategies">
-  <div class="strategy-result gold">
+  <div class="strategy-result gold" v-click>
     <div class="strategy-name">A1</div>
-    <p>Prioritizes $S, M$ and upgrades partners </p><p>
-    $\Rightarrow$ pairs an $S$ with a partner $\ge b$.</p>
+    <p>Prioritizes $S, M$ and upgrades partners <br> $\Rightarrow$ $v(A_1)\ge\frac13+b$, while $v(\mathrm{Opt}) = s+b \le \frac38+b$. </p> 
+<!-- Since $\frac{1/3+b}{3/8+b}$ increases in $b\gt\frac12$: -->
+    <div style="font-size: 0.82em;">
     $$
-      v(A_1)\ge\frac13+b.
+    v(A_1) \ge \frac{1/3+b}{3/8+b}\,v(\mathrm{Opt}) \gt \frac{1/3+1/2}{3/8+1/2}\,v(\mathrm{Opt}) = \frac{20}{21}\,v(\mathrm{Opt}).
     $$
-    <p class="caption">While $v(\mathrm{Opt}) = s+b \le \frac38+b$.</p>
+    </div>
   </div>
-  <div class="strategy-result teal">
+  <div class="strategy-result teal" v-click>
     <div class="strategy-name">A2</div>
-    <p>$s\in S$ arrives and priority is $L&gt;S&gt;M$ $\Rightarrow$ ends with $2S$ ($&gt;\frac23$), $L$ ($\ge\frac58$), or $S+L$.</p>
+    <p>$s\in S$ arrives and priority is $L\gt S\gt M$ $\Rightarrow$ ends with $2S$ ($\gt\frac23$), $L$ ($\ge\frac58$), or $S+L$ ($\gt\frac{23}{24}$):</p>
+    <div style="font-size: 0.82em;">
     $$
-v(A_2)\ge \min\!\left(\frac23,\,\frac58,\,\frac{23}{24}\right) = \frac58 \ge \frac58 v(\mathrm{Opt}).    $$
+      v(A_2) \ge \min\!\left(\frac23,\,\frac58,\,\frac{23}{24}\right) = \frac58 \ge \frac58\,v(\mathrm{Opt}).
+    $$
+  </div>
   </div>
 </div>
 
-<div class="proof-chain horizontal" v-click>
-  <div class="chain-node">
-    <span>relative A1 guarantee ($b&gt;\frac12$)</span>
-$$
-      {v(A_1)}
-      \ge \frac{1/3+b}{3/8+b}
-      &gt; \frac{1/3+1/2}{3/8+1/2}
-      = \frac{20}{21}{v(\mathrm{Opt})}.
-    $$
-  </div>
+<div class="proof-chain" v-click style="display: flex; justify-content: center; align-items: center; gap: 0.75rem; width: 100%;">
   <div class="chain-arrow">⇒</div>
-  <div class="chain-node gold-node proof-emphasis">
+  <div class="gold-node proof-emphasis" style="text-align: center;">
     <span>expected gain</span>
-    $$
-      \mathbb E[v]\ge\frac12\left(\frac58+\frac{20}{21}\right)v(\mathrm{Opt})
-      =\frac{265}{336}v(\mathrm{Opt})
-      &gt;\frac34v(\mathrm{Opt}).
-    $$
+  $$
+    \mathbb E[v]\ge\frac12\left(\frac58+\frac{20}{21}\right)v(\mathrm{Opt})
+    =\frac{265}{336}\,v(\mathrm{Opt})
+    \gt\frac34\,v(\mathrm{Opt}).
+  $$
   </div>
 </div>
 
@@ -412,13 +406,13 @@ $$
 <!--
 **18:30–19:55 · 01:25**
 
-情形一：Opt 的较大成员 b 在 M。先点出关键性质：S<3/8 且 M<5/8，所以任何 S 和任何 M 都一定装得下。
+情形一：在 Opt = {s, b} 的前提下，先假设 b 是中物品 M。关键性质是 3/8 + 5/8 = 1，所以任意 S 和任意 M 都一定装得下。
 
-A₁ 优先留 S 和 M，且配对后只会把搭档换大：无论 s 和 b 谁先到，最终都能拿到至少 1/3+b；而 Opt 至多 3/8+b。
+[click] 再看两个策略的证明：
+A₁ 优先留 S 和 M，且配对后只会把搭档换大：无论 s 和 b 谁先到，最终都能拿到至少 1/3+b；而 Opt 至多 3/8+b。由于 (1/3+b)/(3/8+b) 随 b 单调递增，代入 b > 1/2 得 A₁ 至少拿到 20/21 倍 Opt。
+A₂ 不靠 M 赚钱：因为实例里出现了 s∈S，按 L>S>M 的优先级，A₂ 最终只可能是 2S（>2/3）、1个L（≥5/8）或 S+L（>23/24），所以稳稳保底 5/8（而 Opt≤1）。
 
-A₂ 不靠 M 赚钱：因为实例里出现了 s∈S，按 L>S>M 的优先级，A₂ 最终只可能是 2S（>2/3）、1个L（≥5/8）或 S+L，所以稳稳保底 5/8（而 Opt≤1）。
-
-[click] 算相对比例：(1/3+b)/(3/8+b) 随 b 递增，代入 b>1/2 得 A₁ 至少拿到 20/21 倍 Opt。与 A₂ 的 5/8 取平均，得 265/336 倍 Opt，超过目标 3/4（252/336）。
+[click] 两者取平均，期望收益至少是 265/336 倍 Opt，超过目标 3/4（252/336）。
 -->
 
 ---
@@ -437,14 +431,16 @@ A₂ 不靠 M 赚钱：因为实例里出现了 s∈S，按 L>S>M 的优先级�
       <span class="token gold">$s\in S$</span><span class="arrow">→</span><span class="token">$b\in L$</span>
     </div>
     <div class="behavior-row"><b>A1</b><span>keeps min $S$: holds $s'\le s$, so $s'+b\le 1$ $\Rightarrow$ pairs with $b$ (or larger)</span></div>
-    $$
-      v(A_1)\ge\frac13+b\ge\frac{23}{24}.
-    $$
-    <div class="behavior-row"><b>A2</b><span>$L&gt;S&gt;M$ with $s,b$ present $\Rightarrow$ ends with $2S$, $L$, or $S+L$</span></div>
-    $$
-      v(A_2)\ge\frac58.
-    $$
-    <div class="case-result">$\mathbb E[v]\ge\frac12(\frac58+\frac{23}{24})=\frac{19}{24}&gt;\frac34\ge\frac34v(\mathrm{Opt})$.</div>
+  $$
+  v(A_1)\ge\frac13+b\ge\frac{23}{24}.
+  $$
+
+  <div class="behavior-row"><b>A2</b><span>$L&gt;S&gt;M$ with $s,b$ present $\Rightarrow$ ends with $2S$, $L$, or $S+L$</span></div>
+  $$
+    v(A_2)\ge\frac58.
+  $$
+
+  <div class="case-result">$\mathbb E[v]\ge\frac12(\frac58+\frac{23}{24})=\frac{19}{24}&gt;\frac34\ge\frac34v(\mathrm{Opt})$.</div>
   </div>
 
   <div class="case-detail gold-detail" v-click>
@@ -453,14 +449,18 @@ A₂ 不靠 M 赚钱：因为实例里出现了 s∈S，按 L>S>M 的优先级�
       <span class="token">$b\in L$</span><span class="arrow">→</span><span class="token gold">$s\in S$</span>
     </div>
     <div class="behavior-row"><b>A1</b><span>$s\in S$ arrives $\Rightarrow$ ends with $2S$ ($&gt;\frac23$) or a pair ($&gt;\frac56$)</span></div>
-    $$
-      v(A_1)\ge\frac23.
-    $$
-    <div class="behavior-row"><b>A2</b><span>keeps min $L$: if unpaired, holds $b'\le b$, so $s+b'\le 1$ $\Rightarrow$ pairs</span></div>
-    $$
-      v(A_2)\ge\frac13+\frac58=\frac{23}{24}.
-    $$
-    <div class="case-result">$\mathbb E[v]\ge\frac12(\frac23+\frac{23}{24})=\frac{13}{16}&gt;\frac34\ge\frac34v(\mathrm{Opt})$.</div>
+
+$$
+  v(A_1)\ge\frac23.
+$$
+
+  <div class="behavior-row"><b>A2</b><span>keeps min $L$: if unpaired, holds $b'\le b$, so $s+b'\le 1$ $\Rightarrow$ pairs</span></div>
+
+$$
+  v(A_2)\ge\frac13+\frac58=\frac{23}{24}.
+$$
+
+  <div class="case-result">$\mathbb E[v]\ge\frac12(\frac23+\frac{23}{24})=\frac{13}{16}&gt;\frac34\ge\frac34v(\mathrm{Opt})$.</div>
   </div>
 </div>
 
@@ -475,7 +475,6 @@ A₂ 不靠 M 赚钱：因为实例里出现了 s∈S，按 L>S>M 的优先级�
 
 [click] 再看右边 Case 3（b 先到）：逻辑完全对称，主角换成 A₂。A₂ 优先留最小的 L，s 到达时若还没配对，手里的 b'≤b，同样满足 s+b'≤1，必然配对成功，拿至少 23/24。而 A₁ 因为见过 s，最差留 2 个 S 也有 2/3（配成对则 >5/6）。平均 13/16 > 3/4。因为 Opt≤1，绝对收益大于 3/4 直接得证。
 -->
-
 
 <!-- 上下界 -->
 ---
